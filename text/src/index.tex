@@ -1,0 +1,370 @@
+
+
+\pagenumbering{roman}
+
+% ==========================================
+% LEMBAR PENGESAHAN
+% ==========================================
+\thispagestyle{empty}
+\begin{center}
+    \textbf{\large LEMBAR PENGESAHAN} \\
+    \textbf{\large PROPOSAL TESIS}
+\end{center}
+
+\vspace{1cm}
+
+\noindent
+\begin{tabular}{@{}p{4cm} p{0.5cm} p{9.5cm}@{}}
+    Judul & : & Image Captioning Indonesia berbasis Arsitektur Vision Mamba \\
+    Mahasiswa & : & Muhammad Wildan Mubarok Asy Syauqy \\
+    NRP & : & 6025231076 \\
+\end{tabular}
+
+\vspace{0.8cm}
+
+\noindent Telah diseminarkan pada: \\
+\begin{tabular}{@{}p{4cm} p{0.5cm} p{9.5cm}@{}}
+    Hari & : & \\
+    Tanggal & : & \\
+    Tempat & : & \\
+\end{tabular}
+
+\vspace{1cm}
+
+\noindent Mengetahui / menyetujui:
+
+\vspace{0.5cm}
+
+\noindent
+\begin{tabular}{@{}p{7cm} p{7cm}@{}}
+    \textbf{Dosen Penguji:} & \textbf{Calon Dosen Pembimbing:} \\
+    & \\
+    1. & 1. \\
+    \\[1.2cm]
+    Nama Dosen & Nama Dosen \\
+    NIP. & NIP. \\
+    & \\
+    2. & 2. \\
+    \\[1.2cm]
+    Nama Dosen & Nama Dosen \\
+    NIP. & NIP. \\
+    & \\
+    3. & \\
+    \\[1.2cm]
+    Nama Dosen & \\
+    NIP. & \\
+\end{tabular}
+
+\halamankosong
+
+% ==========================================
+% ABSTRAK (BAHASA INDONESIA)
+% ==========================================
+\addcontentsline{toc}{chapter}{ABSTRAK}
+\begin{center}
+    \textbf{\large Image Captioning Indonesia berbasis Arsitektur Vision Mamba}
+\end{center}
+
+\vspace{0.8cm}
+
+\noindent
+\begin{tabular}{@{}p{3.5cm} p{0.5cm} p{10cm}@{}}
+    Nama & : & Muhammad Wildan Mubarok Asy Syauqy \\
+    NRP & : & 6025231076 \\
+    Pembimbing & : & Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D. \\
+\end{tabular}
+
+\vspace{1cm}
+
+\begin{center}
+    \textbf{ABSTRAK}
+\end{center}
+
+\noindent
+Image Captioning dalam task Bahasa Indonesia saat ini masih mengandalkan arsitektur Convolutional Neural Network (CNN) atau Vision Transformer (ViT). Meskipun ViT terbukti meningkatkan akurasi semantik secara signifikan, mekanisme self-attention memiliki kompleksitas komputasi kuadratik $O(N^2)$, yang mengakibatkan tingginya konsumsi memori untuk pemrosesan citra. Selain itu, perkembangan model terhambat oleh dugaan overfitting dari penggunaan dataset berskala kecil seperti Flickr8k. Untuk mengatasi masalah tersebut, penelitian ini mengusulkan arsitektur mengintegrasikan Vision Mamba (Vim) berbasis Bidirectional State Space Model (SSM) sebagai ekstraktor fitur visual, dan IndoBERT sebagai model NLP. Vision Mamba menawarkan efisiensi komputasi linear $O(N)$. Selain itu, penelitian ini memanfaatkan dataset terjemahan mesin MS-COCO untuk memperkaya kosakata dan variasi semantik model. Kinerja model dievaluasi menggunakan metrik BLEU-4, METEOR, ROUGE-L, dan CIDEr. Eksperimen dilakukan dengan membandingkan model yang dilatih pada dataset terjemahan Flickr8k dan MS COCO 30k. Penelitian ini diharapkan dapat memberikan kontribusi berupa model image captioning berbahasa Indonesia yang tidak hanya akurat secara semantik, tetapi juga efisien secara komputasi.
+
+\vspace{0.5cm}
+\noindent \textbf{Kata Kunci:} Image Captioning
+
+\halamankosong
+
+% ==========================================
+% ABSTRACT (ENGLISH)
+% ==========================================
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\begin{center}
+    \textbf{\large JUDUL ABSTRAK BAHASA INGGRIS}
+\end{center}
+
+\vspace{0.8cm}
+
+\noindent
+\begin{tabular}{@{}p{5cm} p{0.5cm} p{8.5cm}@{}}
+    Name & : & Muhammad Wildan Mubarok Asy Syauqy \\
+    Student Identity Number & : & \\
+    Supervisor & : & \\
+\end{tabular}
+
+\vspace{1cm}
+
+\begin{center}
+    \textbf{ABSTRACT}
+\end{center}
+
+\noindent
+Lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum.
+Maksimum 350 kata.
+
+\vspace{0.5cm}
+\noindent \textbf{Keywords:} ditulis urut abjad
+
+\halamankosong
+
+% ==========================================
+% DAFTAR ISI, TABEL, GAMBAR
+% ==========================================
+\renewcommand{\contentsname}{DAFTAR ISI}
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\renewcommand{\chaptername}{BAB}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+
+\tableofcontents
+\halamankosong
+
+\listoftables
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\halamankosong
+
+\listoffigures
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\halamankosong
+
+% ==========================================
+% BAB 1 PENDAHULUAN
+% ==========================================
+\pagenumbering{arabic}
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+Image Captioning adalah proses mengubah suatu gambar menjadi deskripsi dalam bahasa alami yang dapat dibaca, yang mencakup konten yang terlihat di dalam gambar tersebut. Sistem pemberi keterangan gambar harus mampu menarik hubungan antara objek-objek yang ada di dalam gambar serta menghasilkan ungkapan dalam bahasa alami mengenai gambar tersebut (Wijadi et al., 2024).
+
+Dalam konteks bahasa Indonesia, penelitian mengenai image captioning telah mengalami beberapa transisi arsitektur. Pada tahun 2019, Mulyanto et al. (2019) menggunakan model kombinasi Convolutional Neural Network (CNN) sebagai encoder visual dengan Recurrent Neural Network (RNN) LSTM, sedangkan Nugraha et al. (2019) menggunakan GRU sebagai decoder teks.
+
+Selanjutnya, arsitektur berbasis Transformer mulai diadaptasi untuk mengatasi masalah ketergantungan jarak jauh (long-range dependencies) pada teks dan citra. Navastara et al. (2023) menggunakan DenseNet dan BiLSTM, sedangkan Apandi et al. (2025) menggunakan Vision Transformer (ViT) dipadukan dengan pemodelan bahasa pra-latih (pre-trained language model) seperti IndoBERT. Namun, ViT memiliki kelemahan mendasar berupa kompleksitas komputasi yang kuadratik $O(N^2)$ akibat mekanisme self-attention, membuatnya tidak efisien memori pada citra beresolusi tinggi.
+
+Selain kendala arsitektur, penelitian image captioning berbahasa Indonesia sering dihadapkan pada keterbatasan ketersediaan dataset. Mayoritas penelitian menggunakan dataset terjemahan Flickr8k yang hanya memiliki 8.000 citra. Keterbatasan variasi citra dan rentang kosakata pada dataset kecil ini diduga menimbulkan masalah overfitting.
+
+Untuk menjawab tantangan arsitektur dan dataset tersebut, penelitian ini mengusulkan penggunaan metode State Space Model (SSM) modern, yaitu Vision Mamba (Vim). Berbeda dengan Transformer, Vision Mamba memiliki komputasi linear $O(N)$ yang sangat efisien namun tetap mempertahankan pemahaman konteks spasial secara global. Dalam penelitian ini, fitur visual yang diekstraksi oleh Vision Mamba akan dihubungkan dengan model IndoBERT menggunakan mekanisme cross-attention untuk image captioning berbahasa Indonesia. Guna mengatasi masalah overfitting, model ini dilatih menggunakan dataset terjemahan MS COCO 30k (30.000 citra) yang menjamin variasi relasi visual dan semantik yang lebih kompleks. Evaluasi dilakukan menggunakan metrik evaluasi State-of-the-Art (SOTA) untuk image captioning yaitu BLEU-4, METEOR, ROUGE-L, dan CIDEr.
+
+\section{Rumusan Masalah}
+Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah:
+\begin{enumerate}
+    \item Bagaimana cara mengintegrasikan Vision Mamba dengan IndoBERT untuk image captioning?
+    \item Bagaimana kinerja Vision Mamba dengan IndoBERT terhadap VisionNet atau dataset Flickr8k?
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+Tujuan dari penelitian ini adalah:
+\begin{enumerate}
+    \item Mengimplementasikan arsitektur Vision Mamba dan IndoBERT untuk mengatasi masalah inefisiensi komputasi pada model berbasis attention.
+    \item Menganalisis secara komparatif dampak penggunaan dataset terjemahan MS COCO terhadap Flickr8k dan Vision Mamba terhadap VisionNet.
+\end{enumerate}
+
+\section{Manfaat Penelitian}
+Penelitian ini diharapkan dapat memberikan kontribusi berikut:
+\begin{enumerate}
+    \item Memberikan literatur akademis baru yang mengkonfirmasi efektivitas State Space Models (SSM) khususnya Vision Mamba pada bidang NLP dan Visi Komputer berbahasa Indonesia.
+    \item Menyediakan baseline arsitektur image captioning yang hemat sumber daya komputasi dan lebih efisien memori dibandingkan Transformer tradisional.
+\end{enumerate}
+
+\section{Kontribusi Penelitian}
+Diharapkan penelitian ini dapat memajukan proses NLP bahasa Indonesia.
+
+\section{Batasan Masalah}
+Penelitian ini dibatasi pada:
+\begin{enumerate}
+    \item Analisis dan modifikasi pada algoritma Porter Stemmer.
+    \item Penggunaan data teks bahasa Indonesia dari sumber tertentu yang representatif untuk evaluasi algoritma.
+\end{enumerate}
+
+\halamankosong
+
+% ==========================================
+% BAB 2 KAJIAN PUSTAKA
+% ==========================================
+\chapter{KAJIAN PUSTAKA}
+
+Bab ini memberikan ulasan literatur yang relevan dengan penelitian tentang image captioning berbahasa Indonesia.
+
+\section{Image Captioning}
+Pengolahan Bahasa Alami (Natural Language Processing - NLP) dan Visi Komputer (Computer Vision) digabungkan dalam tugas image captioning. Tugas utamanya adalah memetakan fitur visual dari sebuah citra menjadi representasi semantik dalam bentuk teks yang terstruktur secara gramatikal.
+
+Dalam pemodelan matematis, jika diberikan citra $I$, model bertujuan untuk memaksimalkan probabilitas kemunculan sekuens kalimat $Y = (y_1, y_2, \dots, y_T)$.
+
+\section{Vision Mamba}
+Vision Mamba (Vim) merupakan model arsitektur berbasis State Space Model (SSM) murni yang dirancang untuk pembelajaran representasi visual tanpa menggunakan mekanisme attention. Arsitektur ini dirancang untuk memproses data visual secara sekuensial dengan kompleksitas komputasi yang linear ($O(N)$), menjadikannya jauh lebih efisien pada pemrosesan urutan citra beresolusi tinggi dibandingkan dengan model Transformer standar.
+
+Arsitektur utama model Vision Mamba dapat diilustrasikan pada Gambar 2.2, sedangkan penjelasan urutan matematis dari blok pemrosesannya (Vim Block) dijabarkan pada Algoritma 2.2. Penjelasan mendetail mengenai setiap tahapan alur data di dalam blok encoder Vim adalah sebagai berikut:
+
+\begin{enumerate}
+    \item Input image pertama-tama dipecah menjadi kumpulan patch 2-D, yang kemudian diratakan (flattened) dan diproyeksikan secara linear menjadi sekumpulan matriks token patch seperti yang dilakukan pada ViT.
+    \item Agar informasi spasial dapat terjaga, ditambahkan positional embedding ke dalam urutan token matriks tersebut agar model mengenali urutan spasial gambar.
+    \item Urutan token dimasukkan ke dalam blok Vim (Vim Block), di mana pada lapisan pertama, masukan tersebut dinormalisasi (Norm) lalu dipecah melalui proyeksi linear menjadi dua cabang representasi yang terpisah, yaitu cabang $x$ dan cabang $z$.
+    \item Untuk menangani urutan gambar yang tidak memiliki arah mutlak (berbeda dengan teks), cabang $x$ diproses secara paralel ke dalam dua arah: maju (forward) dan mundur (backward) (subbab 2.x.x).
+    \item Di dalam masing-masing arah, cabang $x$ diproses menggunakan operasi Konvolusi 1-D (Conv1d) yang dilanjutkan dengan aktivasi fungsi SiLU.
+    \item Hasil konvolusi diproyeksikan kembali secara linear untuk menghasilkan parameter-parameter yang bergantung pada data (data-dependent parameterization), yaitu matriks $B$, $C$, dan $\Delta$. Parameter $\Delta$ kemudian digunakan untuk mendiskritisasi matriks transisi $A$ dan $B$ agar sesuai untuk perhitungan rekuren.
+    \item Parameter-parameter diskrit tersebut lalu diumpankan ke dalam inti komputasi State Space Model (SSM) yang berjalan secara rekuren sepanjang urutan token untuk menghitung nilai hidden state ($h$) dan nilai prediksi keluaran dari masing-masing arah maju dan mundur.
+    \item Hasil SSM dari arah maju dan mundur kemudian dikontrol (gated) menggunakan hasil proyeksi dari cabang $z$ yang telah melewati fungsi aktivasi SiLU.
+    \item Kedua keluaran yang telah melewati gerbang tersebut dijumlahkan, diproyeksikan secara linear, dan ditambahkan dengan urutan token masukan awal (residual connection) untuk menghasilkan token akhir pada blok lapisan tersebut.
+    \item Setelah melewati pengulangan beberapa lapisan blok Vim ini, token pada urutan akhir disalurkan menuju jaringan Multi-Layer Perceptron (MLP) untuk melakukan klasifikasi akhir atau menghasilkan vektor fitur visual.
+\end{enumerate}
+
+\section{IndoBERT}
+IndoBERT adalah representasi bahasa (Pre-trained Language Model) khusus bahasa Indonesia yang dibangun berdasarkan arsitektur Bidirectional Encoder Representations from Transformers (BERT). Karena BERT aslinya dirancang untuk klasifikasi teks (encoder), penggunaannya dalam image captioning memerlukan modifikasi berupa causal masking (agar tidak melihat kata berikutnya saat generate teks) dan cross-attention untuk menerima input dari Vision Mamba.
+
+\section{Augmentasi Data}
+Bahasa Indonesia memiliki karakteristik morfologis yang kompleks (imbuhan, sisipan, akhiran), sehingga memerlukan teknik prapemrosesan spesifik. (Anda bisa memindahkan penjelasan tentang algoritma Nazief dan Adriani, Porter Stemmer, serta library katadasaR di sini untuk menjelaskan bagaimana teks pada dataset MS COCO terjemahan dibersihkan sebelum masuk ke IndoBERT).
+
+\section{Metrik Evaluasi}
+Metrik evaluasi standar machine translation dan image captioning digunakan untuk menilai kemiripan antara takarir hasil prediksi (kandidat) dan takarir asli dari dataset (referensi).
+
+\subsection{BLEU-4}
+BLEU (Bilingual Evaluation Understudy) mengevaluasi presisi berdasarkan seberapa banyak n-gram (hingga 4 kata) pada teks kandidat yang muncul di teks referensi, dilengkapi dengan brevity penalty agar model tidak hanya memproduksi kata-kata pendek.
+
+\subsection{METEOR}
+Berbeda dengan BLEU yang sangat kaku, METEOR memperhitungkan persamaan sinonim (synonym matching) dan stemming, menjadikannya lebih akurat untuk bahasa dengan morfologi tinggi seperti Indonesia.
+
+\subsection{ROUGE-L}
+Berfokus pada Longest Common Subsequence (LCS), metrik ini tidak mengukur presisi per kata, melainkan mengukur kelancaran (fluency) dan struktur urutan terpanjang yang berhasil diprediksi dengan benar (fokus pada recall).
+
+\subsection{CIDEr}
+CIDEr (Consensus-based Image Description Evaluation) merupakan standar state-of-the-art untuk evaluasi takarir gambar. Metrik ini memecahkan masalah kata-kata umum (seperti ``sebuah'', ``ada'') dengan menerapkan pembobotan Term Frequency-Inverse Document Frequency (TF-IDF) secara konsensus di seluruh takarir referensi. Semakin deskriptif dan unik kata tersebut, semakin tinggi bobotnya.
+
+\section{Studi Terdahulu}
+Beberapa penelitian telah dilakukan pada pengembangan stemmer untuk Bahasa Indonesia. Penelitian ini mencakup berbagai pendekatan, mulai dari yang berbasis aturan hingga yang mengadopsi teknik pembelajaran mesin.
+
+\halamankosong
+
+% ==========================================
+% BAB 3 METODOLOGI PENELITIAN
+% ==========================================
+\chapter{METODOLOGI PENELITIAN}
+
+Pada bab ini, akan diuraikan mengenai desain penelitian, pendekatan metodologis yang digunakan, serta prosedur pengumpulan dan analisis data. Tujuan utama dari bab ini adalah untuk memberikan pemahaman yang jelas tentang bagaimana penelitian ini dilaksanakan, serta memastikan bahwa proses yang dijalankan dapat diulang oleh peneliti lain dengan hasil yang konsisten.
+
+\section{Alur Penelitian}
+Alur penelitian disimpulkan pada Gambar~\ref{fig:alur_penelitian}.
+
+\begin{figure}[htbp]
+    \centering
+    \framebox{\parbox{0.8\textwidth}{\centering \vspace{1.5cm} [Placeholder Gambar: Alur Penelitian] \vspace{1.5cm}}}
+    \caption{Alur Penelitian}
+    \label{fig:alur_penelitian}
+\end{figure}
+
+\section{Praproses Citra}
+Penelitian dimulai dengan mengunduh dua dataset standar global, yaitu MS COCO (30.000 citra) dan Flickr8k (8.000 citra), yang telah diterjemahkan ke dalam bahasa Indonesia. Dataset ini kemudian dibagi secara acak namun proporsional menjadi tiga himpunan: Training set (80\%) untuk melatih model, Validation set (10\%) untuk memantau overfitting selama pelatihan, dan Testing set (10\%) untuk evaluasi akhir model.
+
+\section{Praproses Teks}
+
+\subsection{Kata Dasar}
+Kata dasar diambil dari kateglo.com, dataset yang berasal dari KBBI yang juga dipakai oleh Sastrawi dan beberapa implementasi stemming lainnya. Contoh sampel data ini dapat dilihat pada Tabel~\ref{tab:kata_dasar}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Sampel kata dasar}
+    \label{tab:kata_dasar}
+    \begin{tabular}{@{}l@{}}
+        \toprule
+        Data Kata Dasar (Placeholder) \\
+        \midrule
+        ... \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Bagian Prefiks dan Sufiks}
+Daftar bagian prefiks dan sufiks (disebut juga sebagai ``infiks'') diambil dari daftar rule yang digunakan oleh Sastrawi dan beberapa implementasi stemming lainnya. Perbedaannya data yang disimpan merupakan daftar bagian teksnya saja, termasuk penggabungan infiks yang mungkin terjadi, seperti prefiks dari kata ``memperbaiki'' adalah ``mem'' dan ``per'', maka ``memper'' perlu ditambahkan ke daftar prefiks selain ``mem'' dan ``per''.
+
+Beberapa prefiks untuk bahasa Indonesia mempunyai sifat serapan yang dapat memodifikasi bentuk kata dasarnya, contoh ``menyapa'' merupakan gabungan dari prefiks ``meny'' dan kata dasar ``sapa'', maka perlu ditulis juga prefiks beserta huruf serapannya. Hal ini tidak terjadi untuk sufiks, sedangkan beberapa penggunaan kata sufiks mempunyai penggunaan simbol hubung ``-'' seperti kata ``Allah-lah'' maka ``-lah'' perlu ditambahkan ke daftar sufiks.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Sampel bagian prefiks}
+    \label{tab:prefiks}
+    \begin{tabular}{@{}lllll@{}}
+        \toprule
+        di & men & men-t & pen-t & peng-k \\
+        memper & ku & kau & ber & berpe \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Sampel bagian sufiks}
+    \label{tab:sufiks}
+    \begin{tabular}{@{}lllll@{}}
+        \toprule
+        di & men & men-t & pen-t & peng-k \\
+        memper & ku & kau & ber & berpe \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Pasang Uji Kata Dasar}
+Data Pasang Uji Kata Dasar merupakan data yang dibutuhkan untuk menguji akurasi beserta kecepatan metode penelitian terhadap implementasi yang sudah ada seperti Sastrawi dan beberapa stemmer lainnya. Data pasang uji kata dasar ini digunakan dari penelitian sebelumnya yang berbasis 900 kata.
+
+\section{Implementasi Metode}
+Metode stemming merupakan fungsi yang merubah dari suatu kata. Metode diimplementasikan dengan algoritma seperti berikut:
+\begin{enumerate}
+    \item \textbf{Inisialisasi:} Variabel lokal seperti \texttt{suffix\_offsets}, \texttt{prefix\_offsets}, dan variabel \texttt{word} diinisialisasi. \texttt{suffix\_offsets} berisi indeks awal 0 dan \texttt{prefix\_offsets} berisi tuple dengan indeks 0 dan array kosong.
+    \item \textbf{Pengolahan Tanda Hubung (-):} Jika ada tanda hubung dalam \texttt{word}, tanda hubung tersebut dihilangkan dan kata yang dihasilkan digunakan.
+    \item \textbf{Deteksi Suffix:} Melakukan iterasi untuk mendeteksi dan menyimpan posisi akhir dari suffix yang cocok dengan beberapa kriteria tertentu. Jika tidak ada yang cocok, loop akan berhenti.
+    \item \textbf{Deteksi Prefix:} Serupa dengan deteksi suffix, tetapi untuk prefix. Menyimpan posisi awal dan nilai yang cocok jika memenuhi kriteria.
+    \item \textbf{Pembangunan Kandidat Kata Dasar:} Menggabungkan prefix dan suffix yang telah ditemukan untuk membentuk kandidat kata dasar yang potensial. Jika ada kata dasar yang ditemukan dalam database (\texttt{root\_words}), kandidat tersebut disimpan.
+    \item \textbf{Seleksi Kata Dasar:} Dari kandidat yang telah terkumpul, kata dasar dengan panjang terbesar dipilih sebagai hasil akhir.
+    \item \textbf{Pengembalian Nilai:} Mengembalikan kata dasar yang dipilih atau \texttt{None} jika tidak ada yang cocok.
+\end{enumerate}
+
+\section{Evaluasi}
+Subbab ini akan membahas tentang pendekatan yang digunakan untuk mengevaluasi efektivitas algoritma Enhanced Porter Stemmer yang telah dikembangkan untuk Bahasa Indonesia. Evaluasi ini penting untuk menentukan sejauh mana peningkatan yang diimplementasikan dalam algoritma baru ini berkontribusi terhadap peningkatan akurasi dan efisiensi dalam proses stemming.
+
+\subsection{Kriteria Evaluasi}
+Evaluasi algoritma stemming akan dilakukan dengan menggunakan beberapa kriteria utama, yaitu:
+\begin{enumerate}
+    \item \textbf{Akurasi:} Akurasi diukur berdasarkan persentase kata yang berhasil di-stem ke bentuk dasarnya yang benar dibandingkan dengan total kata yang di-stem. Ini adalah indikator utama keberhasilan algoritma.
+    \item \textbf{Kecepatan:} Kecepatan algoritma diukur dengan waktu yang dibutuhkan untuk melakukan proses stemming pada dataset yang telah ditentukan. Pengukuran ini memberikan gambaran tentang efisiensi algoritma dalam aplikasi nyata.
+\end{enumerate}
+
+\subsection{Metode Pengujian}
+Pengujian akan dilakukan melalui dua pendekatan utama:
+\begin{enumerate}
+    \item \textbf{Pengujian Kualitatif:} Analisis mendalam pada hasil stemming untuk memahami jenis kesalahan yang dibuat oleh algoritma dan kondisi di mana kesalahan tersebut terjadi. Ini akan melibatkan peninjauan manual pada sampel kata-kata yang di-stem untuk mengevaluasi kualitas stemming.
+    \item \textbf{Pengujian Kuantitatif:} Menggunakan set data yang telah ditentukan yang mencakup berbagai jenis teks. Data ini akan diproses menggunakan algoritma stemming, dan hasilnya akan dibandingkan dengan database kata dasar yang sudah divalidasi oleh ahli bahasa. Metrik seperti Precision, Recall, dan F1-Score akan dihitung untuk memberikan evaluasi kuantitatif dari performa algoritma.
+\end{enumerate}
+
+\subsection{Alat dan Sumber Daya}
+Untuk melakukan evaluasi ini, penelitian akan menggunakan data pasang uji kata dasar dari\dots
+
+\subsection{Analisis Hasil}
+Hasil dari pengujian akan diolah untuk menilai efektivitas algoritma. Analisis ini akan mencakup perbandingan dengan algoritma stemming lain yang telah digunakan sebelumnya untuk Bahasa Indonesia. Diskusi ini akan membantu dalam mengidentifikasi kekuatan dan kelemahan dari pendekatan yang diambil dan memberikan wawasan untuk perbaikan lebih lanjut.
+
+\halamankosong
+
+% ==========================================
+% DAFTAR PUSTAKA
+% ==========================================
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\begin{thebibliography}{99}
+
+\bibitem{wijadi2024}
+Wijadi, J. J., Ghiffar, B., \& Qomariyah, N. N. (2024). Indonesian Language Image Captioning Using Encoder-Decoder With Attention Approach. \textit{2024 2nd International Conference on Software Engineering and Information Technology (ICoSEIT)}, 342--347. \url{https://doi.org/10.1109/ICoSEIT60086.2024.10497459}
+
+\end{thebibliography}
+
+\halamankosong
+

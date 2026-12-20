@@ -1,0 +1,18 @@
+[project]
+name = "run"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.1.0",
+    "einops>=0.8.2",
+    "matplotlib>=3.11.2",
+    "pandas>=3.0.6",
+    "pycocoevalcap>=1.2",
+    "torch>=2.14.1",
+    "torchvision>=0.29.1",
+    "tqdm>=4.70.1",
+    "transformers>=5.20.1",
+    "zetascale>=2.8.5",
+]

@@ -1,0 +1,27 @@
+\documentclass[12pt, a4paper, oneside]{report}
+
+\usepackage[a4paper, top=3cm, bottom=3cm, left=4cm, right=3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[indonesian, english, bidi=default, provide=*]{babel}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\onehalfspacing
+
+\newcommand{\halamankosong}{%
+    \clearpage
+    \vspace*{\fill}
+    \begin{center}
+        [Halaman ini sengaja dikosongkan]
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+}
+
+\begin{document}
