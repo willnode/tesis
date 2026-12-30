@@ -149,15 +149,15 @@ Maksimum 350 kata.
 \chapter{PENDAHULUAN}
 
 \section{Latar Belakang}
-Image Captioning adalah proses mengubah suatu gambar menjadi deskripsi dalam bahasa alami yang dapat dibaca, yang mencakup konten yang terlihat di dalam gambar tersebut. Sistem pemberi keterangan gambar harus mampu menarik hubungan antara objek-objek yang ada di dalam gambar serta menghasilkan ungkapan dalam bahasa alami mengenai gambar tersebut (Wijadi et al., 2024).
+Image Captioning adalah proses mengubah suatu gambar menjadi deskripsi dalam bahasa alami yang dapat dibaca, yang mencakup konten yang terlihat di dalam gambar tersebut. Sistem pemberi keterangan gambar harus mampu menarik hubungan antara objek-objek yang ada di dalam gambar serta menghasilkan ungkapan dalam bahasa alami mengenai gambar tersebut \citep[hlm. 342]{wijadi2024}.
 
-Dalam konteks bahasa Indonesia, penelitian mengenai image captioning telah mengalami beberapa transisi arsitektur. Pada tahun 2019, Mulyanto et al. (2019) menggunakan model kombinasi Convolutional Neural Network (CNN) sebagai encoder visual dengan Recurrent Neural Network (RNN) LSTM, sedangkan Nugraha et al. (2019) menggunakan GRU sebagai decoder teks.
+Dalam konteks bahasa Indonesia, penelitian mengenai \textit{image captioning} telah mengalami beberapa transisi arsitektur. \citet[hlm. 2--4]{mulyanto2019} menggunakan model kombinasi Convolutional Neural Network (CNN) sebagai \textit{encoder} visual dengan Recurrent Neural Network (RNN) LSTM pada dataset FEEH-ID, sedangkan \citet[hlm. 2--4]{nugraha2019} menggunakan Inception-v3 dan GRU tiga lapis sebagai \textit{decoder} teks pada dataset terjemahan Flickr30k.
 
-Selanjutnya, arsitektur berbasis Transformer mulai diadaptasi untuk mengatasi masalah ketergantungan jarak jauh (long-range dependencies) pada teks dan citra. Navastara et al. (2023) menggunakan DenseNet dan BiLSTM, sedangkan Apandi et al. (2025) menggunakan Vision Transformer (ViT) dipadukan dengan pemodelan bahasa pra-latih (pre-trained language model) seperti IndoBERT. Namun, ViT memiliki kelemahan mendasar berupa kompleksitas komputasi yang kuadratik $O(N^2)$ akibat mekanisme self-attention, membuatnya tidak efisien memori pada citra beresolusi tinggi.
+Selanjutnya, arsitektur berbasis \textit{attention} dan \textit{Transformer} mulai diadaptasi untuk mengatasi masalah ketergantungan jarak jauh (\textit{long-range dependencies}) pada teks dan citra. \citet[hlm. 994]{navastara2023} menggabungkan DenseNet-201 dengan BiLSTM berbasis \textit{attention}, \citet[hlm. 343--344]{wijadi2024} menerapkan InceptionV3 dan GRU dengan \textit{Bahdanau attention}, sedangkan \citet[hlm. 1194--1196]{apandi2025} menggunakan Vision Transformer (ViT) dipadukan dengan \textit{pre-trained language model} IndoBERT \citep[hlm. 846]{wilie2020indonlu}. Namun, ViT memiliki kelemahan mendasar berupa kompleksitas komputasi kuadratik $\mathcal{O}(N^2)$ akibat mekanisme \textit{self-attention}, sehingga membutuhkan memori besar seiring bertambahnya jumlah \textit{patch} citra \citep[hlm. 1--2, 5]{zhu2024vim}.
 
-Selain kendala arsitektur, penelitian image captioning berbahasa Indonesia sering dihadapkan pada keterbatasan ketersediaan dataset. Mayoritas penelitian menggunakan dataset terjemahan Flickr8k yang hanya memiliki 8.000 citra. Keterbatasan variasi citra dan rentang kosakata pada dataset kecil ini diduga menimbulkan masalah overfitting.
+Selain kendala arsitektur, penelitian \textit{image captioning} berbahasa Indonesia sering dihadapkan pada keterbatasan skala dan keragaman dataset. Mayoritas penelitian masih mengandalkan dataset terjemahan Flickr8k yang hanya memuat sekitar 8.000 citra (\citealp[hlm. 1192]{apandi2025}; \citealp[hlm. 343]{wijadi2024}). Keterbatasan variasi citra dan rentang kosakata pada dataset kecil ini memicu masalah \textit{overfitting}, sehingga penelitian terdahulu secara eksplisit merekomendasikan perluasan dataset menuju korpus yang lebih besar dan beragam seperti MS-COCO (\citealp[hlm. 1198, 1200]{apandi2025}; \citealp[hlm. 345--346]{wijadi2024}).
 
-Untuk menjawab tantangan arsitektur dan dataset tersebut, penelitian ini mengusulkan penggunaan metode State Space Model (SSM) modern, yaitu Vision Mamba (Vim). Berbeda dengan Transformer, Vision Mamba memiliki komputasi linear $O(N)$ yang sangat efisien namun tetap mempertahankan pemahaman konteks spasial secara global. Dalam penelitian ini, fitur visual yang diekstraksi oleh Vision Mamba akan dihubungkan dengan model IndoBERT menggunakan mekanisme cross-attention untuk image captioning berbahasa Indonesia. Guna mengatasi masalah overfitting, model ini dilatih menggunakan dataset terjemahan MS COCO 30k (30.000 citra) yang menjamin variasi relasi visual dan semantik yang lebih kompleks. Evaluasi dilakukan menggunakan metrik evaluasi State-of-the-Art (SOTA) untuk image captioning yaitu BLEU-4, METEOR, ROUGE-L, dan CIDEr.
+Untuk menjawab tantangan arsitektur dan dataset tersebut, penelitian ini mengusulkan penggunaan metode \textit{State Space Model} (SSM) modern, yaitu Vision Mamba (Vim) \citep[hlm. 1--2]{zhu2024vim}. Berbeda dengan \textit{Transformer}, Vision Mamba memiliki komputasi linear $\mathcal{O}(N)$ yang sangat efisien namun tetap mempertahankan pemahaman konteks spasial secara global \citep[hlm. 4--5]{zhu2024vim}. Dalam penelitian ini, fitur visual yang diekstraksi oleh Vision Mamba dihubungkan dengan model IndoBERT menggunakan \textit{linear projection bridge} dan mekanisme \textit{cross-attention} untuk \textit{image captioning} berbahasa Indonesia. Guna mengatasi masalah \textit{overfitting}, model dilatih menggunakan dataset terjemahan MS-COCO Multilingual 30k (30.000 citra) \citep[hlm. 2750--2751]{pasi2026m2m} yang berasal dari korpus MS-COCO \citep[hlm. 1--2]{lin2014mscoco} dengan variasi relasi visual dan semantik yang lebih kompleks. Evaluasi dilakukan menggunakan metrik standar \textit{image captioning}, yaitu BLEU-4 \citep[hlm. 344]{wijadi2024}, METEOR \citep[hlm. 68--69]{banerjee2005meteor}, ROUGE-L \citep[hlm. 75]{lin2004rouge}, dan CIDEr \citep[hlm. 4569, 4573]{vedantam2015cider}.
 
 \section{Rumusan Masalah}
 Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah:
@@ -197,10 +197,10 @@ Penelitian ini dibatasi pada:
 % ==========================================
 \chapter{KAJIAN PUSTAKA}
 
-Bab ini menguraikan landasan teori dan formulasi matematis yang mendasari sistem \textit{image captioning} berbahasa Indonesia berbasis arsitektur Vision Mamba dan IndoBERT. Setiap persamaan disusun secara konsisten mengikuti alur komputasi pada implementasi model, mulai dari normalisasi citra, ekstraksi fitur visual berbasis \textit{State Space Model}, proyeksi lintas-modal, dekode teks kausal menggunakan \textit{cross-attention}, fungsi objektif pelatihan, algoritma pencarian kalimat, hingga metrik evaluasi otomatis.
+Bab ini menguraikan landasan teori dan formulasi matematis yang mendasari sistem \textit{image captioning} berbahasa Indonesia berbasis arsitektur Vision Mamba dan IndoBERT. Setiap persamaan disusun secara konsisten mengikuti alur komputasi pada implementasi model, mulai dari normalisasi citra, ekstraksi fitur visual berbasis \textit{State Space Model}, proyeksi \textit{cross-modal}, \textit{causal decoding} menggunakan \textit{cross-attention}, fungsi \textit{loss} pelatihan, algoritma \textit{decoding}, hingga metrik evaluasi otomatis.
 
 \section{Image Captioning}
-\textit{Image captioning} merupakan tugas multimodal yang menggabungkan visi komputer (\textit{Computer Vision}) dan pengolahan bahasa alami (\textit{Natural Language Processing}) untuk memetakan sebuah citra masukan menjadi deskripsi tekstual yang akurat secara semantik dan gramatikal.
+\textit{Image captioning} merupakan tugas multimodal yang menggabungkan \textit{Computer Vision} dan \textit{Natural Language Processing} untuk memetakan sebuah citra masukan menjadi deskripsi tekstual (\textit{caption}) yang akurat secara semantik dan gramatikal (\citealp[hlm. 994]{navastara2023}; \citealp[hlm. 342]{wijadi2024}).
 
 \subsection{Formulasi Probabilistik dan Normalisasi Citra}
 Sebuah citra RGB direpresentasikan sebagai tensor $I \in \mathbb{R}^{C \times H \times W}$ dengan jumlah kanal $C = 3$ serta dimensi spasial $H = W = 224$ piksel. Sebelum memasuki \textit{encoder} visual, setiap kanal piksel dinormalisasi menggunakan statistik standar ImageNet guna menstabilkan distribusi gradien:
@@ -209,14 +209,14 @@ Sebuah citra RGB direpresentasikan sebagai tensor $I \in \mathbb{R}^{C \times H 
 \end{equation}
 dengan vektor rata-rata $\boldsymbol{\mu} = [0{,}485;\; 0{,}456;\; 0{,}406]$ dan simpangan baku $\boldsymbol{\sigma} = [0{,}229;\; 0{,}224;\; 0{,}225]$.
 
-Diberikan citra ternormalisasi $\tilde{I}$, tujuan model \textit{image captioning} dengan parameter $\theta$ adalah memprediksi urutan token takarir $Y = (y_1, y_2, \dots, y_T)$ dengan panjang maksimum $T \le T_{\max}$ ($T_{\max} = 50$), di mana $y_1 = \texttt{[CLS]}$ sebagai penanda awal kalimat dan $y_T = \texttt{[SEP]}$ sebagai penanda akhir kalimat. Secara autoregresif, probabilitas gabungan urutan kata difaktorisasi menggunakan aturan rantai probabilitas:
+Diberikan citra ternormalisasi $\tilde{I}$, tujuan model \textit{image captioning} dengan parameter $\theta$ adalah memprediksi urutan token \textit{caption} $Y = (y_1, y_2, \dots, y_T)$ dengan panjang maksimum $T \le T_{\max}$ ($T_{\max} = 50$), di mana $y_1 = \texttt{[CLS]}$ sebagai token awal kalimat dan $y_T = \texttt{[SEP]}$ sebagai token akhir kalimat. Secara autoregresif, probabilitas gabungan urutan kata difaktorisasi menggunakan \textit{chain rule} probabilitas:
 \begin{equation}
     P(Y \mid \tilde{I}; \theta) = \prod_{t=1}^{T-1} P\!\left(y_{t+1} \mid y_{\le t}, \tilde{I}; \theta\right)
 \end{equation}
 dengan $y_{\le t} = (y_1, y_2, \dots, y_t)$ menyatakan riwayat token hingga langkah waktu $t$.
 
-\subsection{Fungsi Kerugian dan Optimasi Pelatihan}
-Pelatihan model dilakukan dengan meminimalkan \textit{Cross-Entropy Loss} pada prediksi token berikutnya (\textit{shifted causal language modeling}). Token pengisi (\texttt{[PAD]}) diabaikan dari perhitungan kerugian (ditandai dengan indeks label $-100$ pada implementasi) melalui himpunan indeks valid $\mathcal{M} = \{t \in \{1, \dots, T-1\} \mid y_{t+1} \neq \texttt{[PAD]}\}$:
+\subsection{Fungsi \textit{Loss} dan Optimasi Pelatihan}
+Pelatihan model dilakukan dengan meminimalkan \textit{Cross-Entropy Loss} pada prediksi token berikutnya (\textit{shifted causal language modeling}). Token \textit{padding} (\texttt{[PAD]}) diabaikan dari perhitungan \textit{loss} (ditandai dengan indeks label $-100$ pada implementasi) melalui himpunan indeks valid $\mathcal{M} = \{t \in \{1, \dots, T-1\} \mid y_{t+1} \neq \texttt{[PAD]}\}$:
 \begin{equation}
     \mathcal{L}_{\text{CE}}(\theta) = -\frac{1}{|\mathcal{M}|} \sum_{t \in \mathcal{M}} \log P\!\left(y_{t+1} \mid y_{\le t}, \tilde{I}; \theta\right)
 \end{equation}
@@ -228,29 +228,29 @@ Pembaruan parameter $\theta$ dilakukan menggunakan algoritma optimasi \textit{Ad
     \hat{\mathbf{m}}_k &= \frac{\mathbf{m}_k}{1 - \beta_1^k}, \qquad \hat{\mathbf{v}}_k = \frac{\mathbf{v}_k}{1 - \beta_2^k} \\
     \theta_k &= \theta_{k-1} - \eta \left( \frac{\hat{\mathbf{m}}_k}{\sqrt{\hat{\mathbf{v}}_k} + \epsilon} + \lambda \theta_{k-1} \right)
 \end{align}
-dengan laju pembelajaran $\eta = 2 \times 10^{-5}$, koefisien peluruhan momen standar $\beta_1 = 0{,}9$, $\beta_2 = 0{,}999$, konstanta stabilitas numerik $\epsilon = 10^{-8}$, dan faktor \textit{weight decay} $\lambda = 0{,}01$, serta $\odot$ menyatakan perkalian elemen-demi-elemen (\textit{Hadamard product}).
+dengan \textit{learning rate} $\eta = 2 \times 10^{-5}$, koefisien \textit{momentum decay} standar $\beta_1 = 0{,}9$, $\beta_2 = 0{,}999$, konstanta stabilitas numerik $\epsilon = 10^{-8}$, dan faktor \textit{weight decay} $\lambda = 0{,}01$, serta $\odot$ menyatakan perkalian elemen-demi-elemen (\textit{Hadamard product}).
 
-\subsection{Pembangkitan Kalimat dengan Beam Search}
-Pada tahap inferensi, pemilihan kata secara serakah (\textit{greedy decoding}) berisiko terjebak pada struktur kalimat sub-optimal. Oleh karena itu, digunakan algoritma \textit{Beam Search} dengan lebar \textit{beam} $K = 5$ untuk mempertahankan $K$ kandidat urutan parsial terbaik pada setiap langkah $t$ hingga seluruh kandidat mencapai token akhir \texttt{[SEP]} atau panjang maksimum $T_{\max}$:
+\subsection{Pembangkitan Kalimat dengan \textit{Beam Search}}
+Pada tahap inferensi, pemilihan kata menggunakan \textit{greedy decoding} berisiko terjebak pada struktur kalimat sub-optimal \citep[hlm. 94, 96]{fudholi2022}. Oleh karena itu, digunakan algoritma \textit{Beam Search} dengan \textit{beam width} $K = 5$ untuk mempertahankan $K$ kandidat urutan parsial terbaik pada setiap langkah $t$ hingga seluruh kandidat mencapai token akhir \texttt{[SEP]} atau panjang maksimum $T_{\max}$:
 \begin{equation}
     \mathcal{B}_t = \operatorname*{arg\,top\text{-}K}_{Y_{1:t} \in \mathcal{B}_{t-1} \times V} \sum_{j=1}^{t-1} \log P\!\left(y_{j+1} \mid y_{\le j}, \tilde{I}; \theta\right)
 \end{equation}
 Kandidat akhir $\hat{Y} \in \mathcal{B}_T$ dipilih sebagai hipotesis dengan jumlah probabilitas logaritmik tertinggi.
 
 \section{Vision Transformer (ViT)}
-Sebagai pembanding utama (\textit{baseline}) berbasis mekanisme atensi, \textit{Vision Transformer} (ViT) memproses citra dengan membaginya menjadi $N$ \textit{patch} berukuran $P \times P$ lalu memetakan setiap \textit{patch} ke vektor token berdimensi $D$. Hubungan global antar-\textit{patch} dihitung melalui \textit{Scaled Dot-Product Self-Attention}:
+Sebagai \textit{baseline} utama berbasis mekanisme \textit{attention} \citep[hlm. 1194--1196]{apandi2025}, \textit{Vision Transformer} (ViT) memproses citra dengan membaginya menjadi $N$ \textit{patch} berukuran $P \times P$ lalu memetakan setiap \textit{patch} ke vektor token berdimensi $D$ \citep[hlm. 4--5]{zhu2024vim}. Hubungan global antar-\textit{patch} dihitung melalui \textit{Scaled Dot-Product Self-Attention} \citep[hlm. 7]{pratiwi2023}:
 \begin{equation}
     \operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right)\mathbf{V}
 \end{equation}
-dengan $\mathbf{Q}, \mathbf{K}, \mathbf{V} \in \mathbb{R}^{N \times d_k}$ masing-masing adalah matriks \textit{Query}, \textit{Key}, dan \textit{Value} hasil proyeksi linear dari urutan token citra, serta $d_k$ adalah dimensi tiap \textit{head} atensi.
+dengan $\mathbf{Q}, \mathbf{K}, \mathbf{V} \in \mathbb{R}^{N \times d_k}$ masing-masing adalah matriks \textit{Query}, \textit{Key}, dan \textit{Value} hasil proyeksi linear dari urutan token citra, serta $d_k$ adalah dimensi tiap \textit{attention head}.
 
-Perkalian matriks $\mathbf{Q}\mathbf{K}^{\top} \in \mathbb{R}^{N \times N}$ menghasilkan matriks korelasi berpasangan antar seluruh token \textit{patch}. Hal ini menyebabkan kompleksitas waktu sebesar $\mathcal{O}(N^2 d_k)$ dan kebutuhan memori sebesar $\mathcal{O}(N^2)$ terhadap jumlah \textit{patch} $N$. Ketika resolusi citra meningkat atau ukuran \textit{patch} diperkecil, jumlah $N$ bertambah secara kuadratik sehingga konsumsi memori ViT melonjak drastis.
+Perkalian matriks $\mathbf{Q}\mathbf{K}^{\top} \in \mathbb{R}^{N \times N}$ menghasilkan matriks korelasi berpasangan antar seluruh token \textit{patch}. Sebagaimana dianalisis oleh \citet[hlm. 5]{zhu2024vim}, kompleksitas komputasi \textit{self-attention} untuk urutan sepanjang $N$ dan dimensi $D$ adalah $\Omega(\text{self-attention}) = 4 N D^2 + 2 N^2 D$, sehingga memiliki kompleksitas waktu kuadratik $\mathcal{O}(N^2 D)$ dan kebutuhan memori $\mathcal{O}(N^2)$ terhadap jumlah \textit{patch} $N$. Ketika resolusi citra meningkat atau ukuran \textit{patch} diperkecil, jumlah $N$ bertambah secara kuadratik sehingga konsumsi memori ViT melonjak drastis \citep[hlm. 1--2]{zhu2024vim}.
 
 \section{Vision Mamba (Vim)}
-\textit{Vision Mamba} (Vim) merupakan arsitektur \textit{encoder} visual murni berbasis \textit{Bidirectional State Space Model} (SSM) yang dirancang untuk menangkap konteks spasial global tanpa mekanisme \textit{self-attention}, sehingga menekan kompleksitas komputasi menjadi linear $\mathcal{O}(N)$ terhadap jumlah token citra $N$.
+\textit{Vision Mamba} (Vim) diperkenalkan oleh \citet[hlm. 1--2]{zhu2024vim} sebagai arsitektur \textit{encoder} visual murni berbasis \textit{Bidirectional State Space Model} (SSM) yang dirancang untuk menangkap konteks spasial global tanpa mekanisme \textit{self-attention}. Pada resolusi tinggi ($1248 \times 1248$), Vim terbukti $2{,}8\times$ lebih cepat dan menghemat memori GPU hingga $86{,}8\%$ dibandingkan DeiT karena menekan kompleksitas komputasi menjadi linear $\mathcal{O}(N)$ terhadap jumlah token citra $N$ \citep[hlm. 1--2, 5]{zhu2024vim}.
 
 \subsection{Patch Embedding}
-Citra masukan ternormalisasi $\tilde{I} \in \mathbb{R}^{C \times H \times W}$ dipecah menjadi $N$ \textit{patch} 2-D yang tidak saling tumpang tindih dengan ukuran $P \times P$ ($P = 16$):
+Mengikuti formulasi pemecahan citra pada \citet[hlm. 4]{zhu2024vim}, citra masukan ternormalisasi $\tilde{I} \in \mathbb{R}^{C \times H \times W}$ dipecah menjadi $N$ \textit{patch} 2-D yang tidak saling tumpang tindih dengan ukuran $P \times P$ ($P = 16$):
 \begin{equation}
     N = \frac{H}{P} \times \frac{W}{P} = \frac{224}{16} \times \frac{224}{16} = 196
 \end{equation}
@@ -261,18 +261,18 @@ Setiap \textit{patch} diratakan menjadi vektor $\mathbf{p}_n \in \mathbb{R}^{P^2
 Susunan seluruh vektor token membentuk matriks urutan awal $\mathbf{X}^{(0)} = [\mathbf{x}_1^{(0)}, \dots, \mathbf{x}_N^{(0)}]^{\top} \in \mathbb{R}^{N \times D_{\text{vim}}}$. Pada formulasi konseptual Vim standar, \textit{positional embedding} $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{N \times D_{\text{vim}}}$ dapat dijumlahkan pada $\mathbf{X}^{(0)}$ untuk menyisipkan informasi posisi spasial 2-D.
 
 \subsection{State Space Model (SSM) dan Selective Scan}
-Secara teoretis, sistem \textit{State Space Model} kontinu memetakan sinyal masukan $u(\tau)$ ke keluaran $y(\tau)$ melalui keadaan tersembunyi (\textit{hidden state}) $h(\tau)$ menggunakan sistem persamaan diferensial linear orde pertama:
+Secara teoretis, sistem \textit{State Space Model} kontinu memetakan sinyal masukan $u(\tau)$ ke keluaran $y(\tau)$ melalui \textit{hidden state} $h(\tau)$ menggunakan sistem persamaan diferensial linear orde pertama \citep[hlm. 4]{zhu2024vim}:
 \begin{align}
     h'(\tau) &= \mathbf{A} h(\tau) + \mathbf{B} u(\tau) \\
     y(\tau)  &= \mathbf{C} h(\tau) + \mathbf{D} u(\tau)
 \end{align}
-dengan $\mathbf{A}$ sebagai matriks transisi keadaan, $\mathbf{B}$ matriks proyeksi masukan, $\mathbf{C}$ matriks proyeksi keluaran, dan $\mathbf{D}$ koefisien sambungan langsung (\textit{skip connection}).
+dengan $\mathbf{A}$ sebagai matriks transisi \textit{state}, $\mathbf{B}$ matriks proyeksi masukan, $\mathbf{C}$ matriks proyeksi keluaran, dan $\mathbf{D}$ koefisien \textit{skip connection}.
 
-Agar dapat memproses urutan token citra diskrit $\mathbf{u}_1, \dots, \mathbf{u}_N \in \mathbb{R}^{D_{\text{inner}}}$ ($D_{\text{inner}} = D_{\text{vim}} = 256$) dengan kapasitas memori selektif bergantung pada data (\textit{Selective SSM}), parameter $\mathbf{A} \in \mathbb{R}^{D_{\text{inner}} \times d_{\text{state}}}$ ($d_{\text{state}} = 256$) diparameterisasi dalam domain logaritmik guna menjamin kestabilan dinamika sistem (seluruh nilai eigen negatif):
+Agar dapat memproses urutan token citra diskrit $\mathbf{u}_1, \dots, \mathbf{u}_N \in \mathbb{R}^{D_{\text{inner}}}$ ($D_{\text{inner}} = D_{\text{vim}} = 256$) dengan mekanisme \textit{Selective SSM} yang bergantung pada masukan, parameter $\mathbf{A} \in \mathbb{R}^{D_{\text{inner}} \times d_{\text{state}}}$ ($d_{\text{state}} = 256$) diparameterisasi dalam domain logaritmik guna menjamin kestabilan dinamika sistem (seluruh nilai eigen negatif):
 \begin{equation}
     \mathbf{A} = -\exp(\mathbf{A}_{\log}), \qquad \left[\mathbf{A}_{\log}\right]_{d, s} = \ln(s), \quad s \in \{1, \dots, d_{\text{state}}\}
 \end{equation}
-Selanjutnya, untuk setiap token masukan $\mathbf{u}_n$, parameter langkah waktu $\boldsymbol{\Delta}_n \in \mathbb{R}^{D_{\text{inner}}}$ serta vektor proyeksi selektif $\mathbf{B}_n, \mathbf{C}_n \in \mathbb{R}^{d_{\text{state}}}$ dihasilkan melalui proyeksi linear bergantung-data dengan peringkat langkah waktu $r_{\Delta} = 32$:
+Selanjutnya, untuk setiap token masukan $\mathbf{u}_n$, parameter \textit{time step} $\boldsymbol{\Delta}_n \in \mathbb{R}^{D_{\text{inner}}}$ serta vektor proyeksi selektif $\mathbf{B}_n, \mathbf{C}_n \in \mathbb{R}^{d_{\text{state}}}$ dihasilkan melalui proyeksi linear bergantung-data dengan \textit{time-step rank} $r_{\Delta} = 32$:
 \begin{align}
     [\boldsymbol{\delta}_n, \mathbf{B}_n, \mathbf{C}_n] &= \mathbf{u}_n \mathbf{W}_{\Delta BC}, \qquad \mathbf{W}_{\Delta BC} \in \mathbb{R}^{D_{\text{inner}} \times (r_{\Delta} + 2 d_{\text{state}})} \\
     \boldsymbol{\Delta}_n &= \operatorname{Softplus}\!\left(\boldsymbol{\delta}_n \mathbf{W}_{\Delta} + \mathbf{b}_{\Delta}\right), \qquad \mathbf{W}_{\Delta} \in \mathbb{R}^{r_{\Delta} \times D_{\text{inner}}}
@@ -284,36 +284,36 @@ Parameter kontinu $(\mathbf{A}, \mathbf{B}_n)$ didiskritisasi pada setiap langka
     \left[\bar{\mathbf{A}}_n\right]_{d, s} &= \exp\!\left(\Delta_{n, d} \, A_{d, s}\right) \\
     \bar{\mathbf{B}}_n &= \boldsymbol{\Delta}_n \mathbf{B}_n^{\top}, \quad \text{yakni} \quad \left[\bar{\mathbf{B}}_n\right]_{d, s} = \Delta_{n, d} \, B_{n, s}
 \end{align}
-Proses rekuren \textit{Selective Scan} kemudian memperbarui matriks keadaan tersembunyi $\mathbf{H}_n \in \mathbb{R}^{D_{\text{inner}} \times d_{\text{state}}}$ (dengan inisialisasi $\mathbf{H}_0 = \mathbf{0}$) dan menghitung keluaran $\mathbf{y}_n \in \mathbb{R}^{D_{\text{inner}}}$ secara paralel melalui algoritma \textit{parallel prefix scan}:
+Proses rekuren \textit{Selective Scan} kemudian memperbarui matriks \textit{hidden state} $\mathbf{H}_n \in \mathbb{R}^{D_{\text{inner}} \times d_{\text{state}}}$ (dengan inisialisasi $\mathbf{H}_0 = \mathbf{0}$) dan menghitung keluaran $\mathbf{y}_n \in \mathbb{R}^{D_{\text{inner}}}$ secara paralel melalui algoritma \textit{parallel prefix scan}:
 \begin{align}
     \mathbf{H}_n &= \bar{\mathbf{A}}_n \odot \mathbf{H}_{n-1} + (\boldsymbol{\Delta}_n \odot \mathbf{u}_n)\mathbf{B}_n^{\top} \\
     \mathbf{y}_n &= \mathbf{H}_n \mathbf{C}_n + \mathbf{D} \odot \mathbf{u}_n
 \end{align}
-Karena setiap langkah $n = 1, \dots, N$ hanya bergantung pada keadaan sebelumnya $\mathbf{H}_{n-1}$ berdimensi tetap $D_{\text{inner}} \times d_{\text{state}}$, kompleksitas komputasi dan memori modul SSM bersifat linear terhadap panjang urutan, yakni $\mathcal{O}(N \cdot D_{\text{inner}} \cdot d_{\text{state}}) = \mathcal{O}(N)$.
+Karena setiap langkah $n = 1, \dots, N$ hanya bergantung pada \textit{state} sebelumnya $\mathbf{H}_{n-1}$ berdimensi tetap $D_{\text{inner}} \times d_{\text{state}}$, kompleksitas komputasi modul SSM bersifat linear terhadap panjang urutan $N$, yakni $\Omega(\text{SSM}) = 3 N (2 D_{\text{vim}}) d_{\text{state}} + N (2 D_{\text{vim}}) d_{\text{state}} = \mathcal{O}(N)$ \citep[hlm. 5]{zhu2024vim}.
 
 \subsection{Blok Encoder Vision Mamba}
-Arsitektur Vim menyusun $L_{\text{vim}} = 12$ lapisan blok \textit{VisionEncoderMambaBlock} secara berurutan. Untuk setiap lapisan $\ell \in \{1, \dots, L_{\text{vim}}\}$ dengan masukan $\mathbf{X}^{(\ell-1)} \in \mathbb{R}^{N \times D_{\text{vim}}}$, tahapan transformasi matematis di dalam satu blok adalah sebagai berikut:
+Arsitektur Vim menyusun $L_{\text{vim}} = 12$ lapisan blok \textit{VisionEncoderMambaBlock} secara berurutan dengan pemrosesan \textit{bidirectional} untuk menangkap konteks visual global secara lebih efektif dibandingkan pemrosesan \textit{unidirectional} \citep[hlm. 6, 8]{zhu2024vim}. Untuk setiap lapisan $\ell \in \{1, \dots, L_{\text{vim}}\}$ dengan masukan $\mathbf{X}^{(\ell-1)} \in \mathbb{R}^{N \times D_{\text{vim}}}$, tahapan transformasi matematis di dalam satu blok adalah sebagai berikut:
 
 \begin{enumerate}
-    \item \textbf{Normalisasi Lapisan (\textit{Layer Normalization}):}
+    \item \textbf{\textit{Layer Normalization}:}
     \begin{align}
         \tilde{\mathbf{X}}^{(\ell-1)} &= \operatorname{LayerNorm}\!\left(\mathbf{X}^{(\ell-1)}\right) \\
         \operatorname{LayerNorm}(\mathbf{v}) &= \boldsymbol{\gamma} \odot \frac{\mathbf{v} - \bar{v}}{\sqrt{\operatorname{Var}(\mathbf{v}) + \varepsilon}} + \boldsymbol{\beta}
     \end{align}
     dengan $\bar{v}$ dan $\operatorname{Var}(\mathbf{v})$ masing-masing adalah rata-rata dan varians per vektor token, serta $\boldsymbol{\gamma}, \boldsymbol{\beta} \in \mathbb{R}^{D_{\text{vim}}}$ merupakan parameter skala dan geser yang dipelajari.
 
-    \item \textbf{Proyeksi Cabang Pemrosesan dan Gerbang (\textit{Gating}):} Masukan ternormalisasi diproyeksikan secara linear ke cabang pemrosesan $\mathbf{U}$ dan cabang gerbang $\mathbf{Z}$ (pada implementasi pustaka \texttt{vision\_mamba}, kedua cabang berbagi bobot proyeksi linear $\mathbf{W}_{\text{proj}} \in \mathbb{R}^{D_{\text{vim}} \times D_{\text{vim}}}$):
+    \item \textbf{Proyeksi Cabang Pemrosesan dan \textit{Gating}:} Masukan ternormalisasi diproyeksikan secara linear ke cabang pemrosesan $\mathbf{U}$ dan cabang \textit{gating} $\mathbf{Z}$ (pada implementasi pustaka \texttt{vision\_mamba}, kedua cabang berbagi bobot proyeksi linear $\mathbf{W}_{\text{proj}} \in \mathbb{R}^{D_{\text{vim}} \times D_{\text{vim}}}$):
     \begin{equation}
         \mathbf{U} = \tilde{\mathbf{X}}^{(\ell-1)} \mathbf{W}_u + \mathbf{b}_u, \qquad \mathbf{Z} = \tilde{\mathbf{X}}^{(\ell-1)} \mathbf{W}_z + \mathbf{b}_z
     \end{equation}
 
-    \item \textbf{Pemrosesan Dua Cabang Konvolusi 1-D dan SSM:} Cabang $\mathbf{U}$ diolah melalui dua jalur paralel (\textit{forward} dan \textit{backward}) yang masing-masing menerapkan konvolusi 1-D (\texttt{Conv1d} berkernel ukuran 1 sepanjang kanal fitur), aktivasi \textit{Softplus}, dan modul \textit{Selective SSM}:
+    \item \textbf{Pemrosesan Dua Cabang Konvolusi 1-D dan SSM:} Cabang $\mathbf{U}$ diolah melalui dua jalur paralel (\textit{forward} dan \textit{backward}) yang masing-masing menerapkan konvolusi 1-D (\texttt{Conv1d} dengan \textit{kernel size} 1 sepanjang kanal fitur), aktivasi \textit{Softplus}, dan modul \textit{Selective SSM}:
     \begin{align}
         \mathbf{U}_{\text{fwd}} &= \operatorname{Softplus}\!\left(\operatorname{Conv1D}_{\text{fwd}}(\mathbf{U})\right), & \mathbf{Y}_{\text{fwd}} &= \operatorname{SSM}\!\left(\mathbf{U}_{\text{fwd}}\right) \\
         \mathbf{U}_{\text{bwd}} &= \operatorname{Softplus}\!\left(\operatorname{Conv1D}_{\text{bwd}}(\mathbf{U})\right), & \mathbf{Y}_{\text{bwd}} &= \operatorname{SSM}\!\left(\mathbf{U}_{\text{bwd}}\right)
     \end{align}
 
-    \item \textbf{Pengendalian Gerbang SiLU dan Koneksi Residual:} Keluaran cabang gerbang $\mathbf{Z}$ dilewatkan pada fungsi aktivasi \textit{Sigmoid Linear Unit} (SiLU), lalu dikalikan secara elemen-demi-elemen terhadap kedua keluaran SSM dan dijumlahkan dengan masukan awal blok (koneksi residual):
+    \item \textbf{\textit{Gating} SiLU dan \textit{Residual Connection}:} Keluaran cabang \textit{gating} $\mathbf{Z}$ dilewatkan pada fungsi aktivasi \textit{Sigmoid Linear Unit} (SiLU), lalu dikalikan secara elemen-demi-elemen terhadap kedua keluaran SSM dan dijumlahkan dengan masukan awal blok (\textit{residual connection}):
     \begin{align}
         \mathbf{G} &= \operatorname{SiLU}(\mathbf{Z}) = \mathbf{Z} \odot \sigma(\mathbf{Z}), \qquad \sigma(a) = \frac{1}{1 + e^{-a}} \\
         \mathbf{X}^{(\ell)} &= (\mathbf{Y}_{\text{fwd}} \odot \mathbf{G}) + (\mathbf{Y}_{\text{bwd}} \odot \mathbf{G}) + \mathbf{X}^{(\ell-1)}
@@ -322,21 +322,21 @@ Arsitektur Vim menyusun $L_{\text{vim}} = 12$ lapisan blok \textit{VisionEncoder
 
 Berbeda dengan tugas klasifikasi citra yang memampatkan keluaran blok terakhir menjadi satu vektor tunggal melalui \textit{mean pooling}, \textit{encoder} Vim untuk \textit{image captioning} mempertahankan seluruh urutan fitur spasial $\mathbf{V} = \mathbf{X}^{(L_{\text{vim}})} \in \mathbb{R}^{N \times D_{\text{vim}}}$ agar \textit{decoder} bahasa dapat memperhatikan wilayah visual spesifik pada tiap langkah pembangkitan kata.
 
-\section{IndoBERT dan Proyeksi Lintas-Modal}
-Model bahasa pra-latih IndoBERT (\texttt{indobenchmark/indobert-base-p1}) dirancang khusus untuk Bahasa Indonesia berbasis arsitektur \textit{Transformer} dengan $L_{\text{bert}} = 12$ lapisan, dimensi tersembunyi $D_{\text{bert}} = 768$, jumlah \textit{attention head} $h = 12$ ($d_k = D_{\text{bert}}/h = 64$), dimensi lapisan \textit{feed-forward} $d_{\text{ff}} = 3072$, dan tokenisasi \textit{WordPiece} berkapasitas kosakata $|V|$. Karena BERT pada dasarnya dirancang sebagai \textit{encoder} dua arah, penggunaannya sebagai pembangkit takarir memerlukan tiga komponen matematis utama: jembatan proyeksi dimensi, \textit{causal self-attention}, dan \textit{cross-attention}.
+\section{IndoBERT dan Proyeksi \textit{Cross-Modal}}
+\textit{Pre-trained language model} IndoBERT (\texttt{indobenchmark/indobert-base-p1}) diperkenalkan oleh \citet[hlm. 846--848]{wilie2020indonlu} sebagai model Bahasa Indonesia berbasis arsitektur \textit{Transformer} dengan $124{,}5$ juta parameter, $L_{\text{bert}} = 12$ lapisan, \textit{hidden dimension} $D_{\text{bert}} = 768$, jumlah \textit{attention head} $h = 12$ ($d_k = D_{\text{bert}}/h = 64$), dan dimensi lapisan \textit{feed-forward} $d_{\text{ff}} = 3072$ yang dilatih pada korpus Indo4B berukuran $23{,}43\text{ GB}$ ($\approx 4$ miliar kata). IndoBERT menggunakan tokenisasi \textit{subword} (\textit{SentencePiece BPE}) berkapasitas kosakata $|V| = 30.522$ serta secara sengaja mempertahankan bentuk kata asli tanpa \textit{stemming} atau \textit{lemmatization} agar kekayaan morfologi Bahasa Indonesia tetap terjaga \citep[hlm. 848]{wilie2020indonlu}; pendekatan \textit{subword} ini juga direkomendasikan oleh \citet[hlm. 5]{nugraha2019} untuk mengatasi kesalahan unit kata pada \textit{image captioning} Bahasa Indonesia. Karena BERT pada dasarnya dirancang sebagai \textit{encoder} \textit{bidirectional}, penggunaannya sebagai pembangkit \textit{caption} memerlukan tiga komponen matematis utama: \textit{projection bridge}, \textit{causal self-attention}, dan \textit{cross-attention} \citep[hlm. 1194--1196]{apandi2025}.
 
-\subsection{Jembatan Proyeksi Linear (\textit{Projection Bridge})}
-Dimensi keluaran \textit{encoder} Vision Mamba ($D_{\text{vim}} = 256$) berbeda dengan dimensi representasi internal IndoBERT ($D_{\text{bert}} = 768$). Oleh karena itu, diterapkan lapisan proyeksi linear untuk memetakan urutan fitur visual $\mathbf{V} \in \mathbb{R}^{N \times D_{\text{vim}}}$ ke ruang semantik IndoBERT:
+\subsection{\textit{Linear Projection Bridge}}
+Dimensi keluaran \textit{encoder} Vision Mamba ($D_{\text{vim}} = 256$) berbeda dengan \textit{hidden dimension} IndoBERT ($D_{\text{bert}} = 768$). Sejalan dengan temuan bahwa lapisan proyeksi linear ringan efektif menyelaraskan ruang laten \textit{cross-modal} dan lintas-bahasa \citep[hlm. 2750, 2752]{pasi2026m2m}, diterapkan \textit{linear projection bridge} untuk memetakan urutan fitur visual $\mathbf{V} \in \mathbb{R}^{N \times D_{\text{vim}}}$ ke ruang semantik IndoBERT:
 \begin{equation}
     \mathbf{H}_{\text{vis}} = \mathbf{V} \mathbf{W}_{\text{bridge}} + \mathbf{b}_{\text{bridge}}, \qquad \mathbf{W}_{\text{bridge}} \in \mathbb{R}^{D_{\text{vim}} \times D_{\text{bert}}}, \; \mathbf{b}_{\text{bridge}} \in \mathbb{R}^{D_{\text{bert}}}
 \end{equation}
 Matriks $\mathbf{H}_{\text{vis}} \in \mathbb{R}^{N \times D_{\text{bert}}}$ (berukuran $196 \times 768$) selanjutnya berfungsi sebagai \texttt{encoder\_hidden\_states} yang menjadi target \textit{cross-attention} pada setiap lapisan IndoBERT.
 
-\subsection{Dekoder Kausal dengan Cross-Attention}
-Urutan token takarir masukan $Y = (y_1, \dots, y_T)$ dipetakan menjadi representasi \textit{embedding} awal $\mathbf{S}^{(0)} \in \mathbb{R}^{T \times D_{\text{bert}}}$ melalui penjumlahan \textit{token embedding}, \textit{positional embedding}, dan \textit{segment embedding} beserta normalisasi lapisan. Pada setiap lapisan dekoder $l \in \{1, \dots, L_{\text{bert}}\}$, representasi teks $\mathbf{S}^{(l-1)}$ melewati tiga sub-lapisan berurutan:
+\subsection{\textit{Causal Decoder} dengan \textit{Cross-Attention}}
+Urutan token \textit{caption} masukan $Y = (y_1, \dots, y_T)$ dipetakan menjadi representasi \textit{embedding} awal $\mathbf{S}^{(0)} \in \mathbb{R}^{T \times D_{\text{bert}}}$ melalui penjumlahan \textit{token embedding}, \textit{positional embedding}, dan \textit{segment embedding} beserta \textit{Layer Normalization}. Pada setiap lapisan \textit{decoder} $l \in \{1, \dots, L_{\text{bert}}\}$, representasi teks $\mathbf{S}^{(l-1)}$ melewati tiga sub-lapisan berurutan:
 
 \begin{enumerate}
-    \item \textbf{\textit{Masked Multi-Head Causal Self-Attention}:} Untuk mencegah model melihat token masa depan selama pelatihan dan pembangkitan autoregresif, ditambahkan matriks penutup kausal $\mathbf{M} \in \{0, -\infty\}^{T \times T}$ sebelum fungsi \textit{softmax}:
+    \item \textbf{\textit{Masked Multi-Head Causal Self-Attention}:} Untuk mencegah model melihat token masa depan selama pelatihan dan pembangkitan autoregresif, ditambahkan \textit{causal mask} $\mathbf{M} \in \{0, -\infty\}^{T \times T}$ sebelum fungsi \textit{softmax}:
     \begin{equation}
         M_{i, j} = \begin{cases}
             0, & \text{jika } j \le i \text{ dan token } j \neq \texttt{[PAD]} \\
@@ -350,14 +350,14 @@ Urutan token takarir masukan $Y = (y_1, \dots, y_T)$ dipetakan menjadi represent
         \tilde{\mathbf{S}}^{(l)} &= \operatorname{LayerNorm}\!\left(\mathbf{S}^{(l-1)} + \operatorname{MHA}_{\text{causal}}\!\left(\mathbf{S}^{(l-1)}\right)\right)
     \end{align}
 
-    \item \textbf{\textit{Multi-Head Cross-Attention}:} Sub-lapisan ini menyelaraskan representasi kata dengan fitur spasial citra. Matriks \textit{Query} berasal dari keadaan dekoder teks $\tilde{\mathbf{S}}^{(l)} \in \mathbb{R}^{T \times D_{\text{bert}}}$, sedangkan \textit{Key} dan \textit{Value} berasal dari fitur visual hasil proyeksi $\mathbf{H}_{\text{vis}} \in \mathbb{R}^{N \times D_{\text{bert}}}$:
+    \item \textbf{\textit{Multi-Head Cross-Attention}:} Sub-lapisan ini menyelaraskan representasi kata dengan fitur spasial citra. Matriks \textit{Query} berasal dari \textit{hidden state} \textit{decoder} teks $\tilde{\mathbf{S}}^{(l)} \in \mathbb{R}^{T \times D_{\text{bert}}}$, sedangkan \textit{Key} dan \textit{Value} berasal dari fitur visual hasil proyeksi $\mathbf{H}_{\text{vis}} \in \mathbb{R}^{N \times D_{\text{bert}}}$:
     \begin{align}
         \mathbf{Q}_m^{\text{cross}} &= \tilde{\mathbf{S}}^{(l)} \tilde{\mathbf{W}}_m^Q, \qquad \mathbf{K}_m^{\text{cross}} = \mathbf{H}_{\text{vis}} \tilde{\mathbf{W}}_m^K, \qquad \mathbf{V}_m^{\text{cross}} = \mathbf{H}_{\text{vis}} \tilde{\mathbf{W}}_m^V \\
         \operatorname{head}_m^{\text{cross}} &= \operatorname{softmax}\!\left(\frac{\mathbf{Q}_m^{\text{cross}} (\mathbf{K}_m^{\text{cross}})^{\top}}{\sqrt{d_k}}\right)\mathbf{V}_m^{\text{cross}} \\
         \operatorname{MHA}_{\text{cross}}\!\left(\tilde{\mathbf{S}}^{(l)}, \mathbf{H}_{\text{vis}}\right) &= \operatorname{Concat}\!\left(\operatorname{head}_1^{\text{cross}}, \dots, \operatorname{head}_h^{\text{cross}}\right)\tilde{\mathbf{W}}^O \\
         \hat{\mathbf{S}}^{(l)} &= \operatorname{LayerNorm}\!\left(\tilde{\mathbf{S}}^{(l)} + \operatorname{MHA}_{\text{cross}}\!\left(\tilde{\mathbf{S}}^{(l)}, \mathbf{H}_{\text{vis}}\right)\right)
     \end{align}
-    Matriks bobot atensi lintas-modal berukuran $T \times N$ memungkinkan setiap posisi kata $t$ memberikan bobot tertinggi pada \textit{patch} citra yang paling relevan.
+    Matriks bobot \textit{cross-attention} berukuran $T \times N$ memungkinkan setiap posisi kata $t$ memberikan bobot tertinggi pada \textit{patch} citra yang paling relevan.
 
     \item \textbf{\textit{Position-wise Feed-Forward Network} (FFN):} Setiap vektor token diproses secara independen melalui dua transformasi linear dengan aktivasi \textit{Gaussian Error Linear Unit} (GELU):
     \begin{align}
@@ -367,20 +367,20 @@ Urutan token takarir masukan $Y = (y_1, \dots, y_T)$ dipetakan menjadi represent
     \end{align}
 \end{enumerate}
 
-Pada keluaran lapisan terakhir $\mathbf{S}^{(L_{\text{bert}})} \in \mathbb{R}^{T \times D_{\text{bert}}}$, vektor token pada posisi $t$, yaitu $\mathbf{s}_t^{(L_{\text{bert}})}$, diproyeksikan ke dimensi kosakata $|V|$ melalui kepala pemodelan bahasa (\textit{LM head}) untuk memperoleh distribusi probabilitas token berikutnya:
+Pada keluaran lapisan terakhir $\mathbf{S}^{(L_{\text{bert}})} \in \mathbb{R}^{T \times D_{\text{bert}}}$, vektor token pada posisi $t$, yaitu $\mathbf{s}_t^{(L_{\text{bert}})}$, diproyeksikan ke dimensi kosakata $|V|$ melalui \textit{language modeling head} (\textit{LM head}) untuk memperoleh distribusi probabilitas token berikutnya:
 \begin{equation}
     P\!\left(y_{t+1} = w \mid y_{\le t}, \tilde{I}; \theta\right) = \frac{\exp\!\left(z_{t, w}\right)}{\sum_{w'=1}^{|V|} \exp\!\left(z_{t, w'}\right)}, \qquad \mathbf{z}_t = \mathbf{s}_t^{(L_{\text{bert}})} \mathbf{W}_{\text{lm}} + \mathbf{b}_{\text{lm}} \in \mathbb{R}^{|V|}
 \end{equation}
 
 \section{Metrik Evaluasi}
-Evaluasi kuantitatif kualitas takarir dilakukan secara otomatis dengan membandingkan kalimat prediksi (kandidat) $c$ terhadap himpunan kalimat referensi $\mathcal{R}_c = \{r_1, \dots, r_M\}$ menggunakan pustaka standar evaluasi MS-COCO (\texttt{pycocoevalcap}).
+Evaluasi kuantitatif kualitas \textit{caption} dilakukan secara otomatis dengan membandingkan kalimat prediksi (kandidat) $c$ terhadap himpunan kalimat referensi $\mathcal{R}_c = \{r_1, \dots, r_M\}$ menggunakan pustaka standar evaluasi MS-COCO (\texttt{pycocoevalcap}). Penggunaan beberapa metrik sekaligus diperlukan karena skor BLEU tunggal belum tentu menjamin ketepatan semantik dan visual kalimat hasil prediksi (\citealp[hlm. 95, 97]{fudholi2022}; \citealp[hlm. 345--346]{wijadi2024}).
 
 \subsection{BLEU-4}
-\textit{Bilingual Evaluation Understudy} (BLEU) mengukur presisi kemiripan $k$-gram terpotong (\textit{modified clipped precision}) antara kandidat dan referensi pada korpus uji $\mathcal{C}$:
+\textit{Bilingual Evaluation Understudy} (BLEU) mengukur \textit{modified clipped precision} pada $k$-gram antara kandidat dan referensi pada korpus uji $\mathcal{C}$ (\citealp[hlm. 94]{fudholi2022}; \citealp[hlm. 4]{mulyanto2019}; \citealp[hlm. 344]{wijadi2024}):
 \begin{equation}
     p_k = \frac{\sum_{c \in \mathcal{C}} \sum_{g \in \text{ngram}_k(c)} \min\!\left(\operatorname{count}_c(g),\; \max_{r \in \mathcal{R}_c} \operatorname{count}_r(g)\right)}{\sum_{c \in \mathcal{C}} \sum_{g \in \text{ngram}_k(c)} \operatorname{count}_c(g)}
 \end{equation}
-Untuk mencegah bias terhadap kalimat prediksi yang terlalu pendek, diterapkan faktor penalti kependekan (\textit{Brevity Penalty}, $\text{BP}$) berdasarkan total panjang kata kandidat $L_c$ dan total panjang referensi efektif terdekat $L_r$:
+Untuk mencegah bias terhadap kalimat prediksi yang terlalu pendek, diterapkan \textit{Brevity Penalty} ($\text{BP}$) berdasarkan total panjang kata kandidat $L_c$ dan total panjang referensi efektif terdekat $L_r$:
 \begin{equation}
     \text{BP} = \begin{cases}
         1, & \text{jika } L_c > L_r \\
@@ -393,65 +393,67 @@ Skor akhir BLEU-$n$ (khususnya BLEU-4 dengan $n = 4$ dan bobot seragam $w_k = \f
 \end{equation}
 
 \subsection{METEOR}
-\textit{Metric for Evaluation of Translation with Explicit ORdering} (METEOR) mengevaluasi keseimbangan presisi dan \textit{recall} berbasis penyelarasan unigram (termasuk pencocokan eksak, akar kata, dan sinonim). Jika $m$ adalah jumlah unigram yang cocok antara kandidat $c$ dan referensi $r$, maka presisi $P = \frac{m}{|c|}$, \textit{recall} $R = \frac{m}{|r|}$, dan rata-rata harmonik terbobot $F_{\text{mean}}$ (dengan penekanan lebih besar pada \textit{recall}) dirumuskan sebagai:
+\textit{Metric for Evaluation of Translation with Explicit ORdering} (METEOR) dikembangkan oleh \citet[hlm. 65, 67]{banerjee2005meteor} untuk mengatasi keterbatasan BLEU yang mengabaikan \textit{recall}, dengan mengevaluasi penyelarasan unigram secara bertahap (\textit{exact match}, \textit{stemming}, dan sinonim). Jika $m$ adalah jumlah unigram yang cocok antara kandidat $c$ dan referensi $r$, maka presisi $P = \frac{m}{|c|}$, \textit{recall} $R = \frac{m}{|r|}$, dan rata-rata harmonik terbobot $F_{\text{mean}}$ (dengan penekanan lebih besar pada \textit{recall}) dirumuskan sebagai \citep[hlm. 68]{banerjee2005meteor}:
 \begin{equation}
     F_{\text{mean}} = \frac{10 P R}{R + 9 P}
 \end{equation}
-Keterurutan kata diperhitungkan melalui penalti fragmentasi berdasarkan jumlah potongan berurutan terpendek (\textit{chunks}) $ch$ yang membentuk kecocokan $m$ unigram:
+Urutan kata diperhitungkan melalui \textit{fragmentation penalty} berdasarkan jumlah \textit{chunks} berurutan paling sedikit $ch$ yang membentuk kecocokan $m$ unigram, sehingga menghasilkan skor akhir dengan korelasi penilaian manusia lebih tinggi dibandingkan BLEU \citep[hlm. 68--69]{banerjee2005meteor}:
 \begin{equation}
     \text{Pen} = 0{,}5 \left(\frac{ch}{m}\right)^3, \qquad \text{METEOR} = F_{\text{mean}} \cdot (1 - \text{Pen})
 \end{equation}
 
 \subsection{ROUGE-L}
-\textit{Recall-Oriented Understudy for Gisting Evaluation} varian Longest Common Subsequence (ROUGE-L) menilai kelancaran urutan kata tanpa mengharuskan kecocokan yang bersebelahan secara ketat. Diberikan panjang subsekuens bersama terpanjang $\operatorname{LCS}(r, c)$ antara referensi $r \in \mathcal{R}_c$ dan kandidat $c$:
+\textit{Recall-Oriented Understudy for Gisting Evaluation} varian \textit{Longest Common Subsequence} (ROUGE-L) diperkenalkan oleh \citet[hlm. 75]{lin2004rouge} untuk menilai kelancaran urutan kata tanpa mengharuskan kecocokan yang bersebelahan secara ketat. Diberikan panjang \textit{Longest Common Subsequence} $\operatorname{LCS}(r, c)$ antara referensi $r \in \mathcal{R}_c$ dan kandidat $c$ \citep[hlm. 75]{lin2004rouge}:
 \begin{equation}
     P_{\text{LCS}} = \max_{r \in \mathcal{R}_c} \frac{\operatorname{LCS}(r, c)}{|c|}, \qquad R_{\text{LCS}} = \max_{r \in \mathcal{R}_c} \frac{\operatorname{LCS}(r, c)}{|r|}
 \end{equation}
-Skor ROUGE-L untuk setiap citra dihitung menggunakan \textit{F-measure} dengan parameter $\beta = 1{,}2$ (mengikuti konfigurasi standar MS-COCO pada pustaka \texttt{pycocoevalcap}), lalu dirata-ratakan pada seluruh citra uji:
+Skor ROUGE-L untuk setiap citra dihitung menggunakan \textit{F-measure} dengan parameter $\beta = 1{,}2$ (mengikuti konfigurasi standar MS-COCO pada pustaka \texttt{pycocoevalcap}), lalu dirata-ratakan pada seluruh citra uji \citep[hlm. 75]{lin2004rouge}:
 \begin{equation}
     \text{ROUGE-L} = \frac{(1 + \beta^2) P_{\text{LCS}} R_{\text{LCS}}}{R_{\text{LCS}} + \beta^2 P_{\text{LCS}}}
 \end{equation}
 
 \subsection{CIDEr}
-\textit{Consensus-based Image Description Evaluation} (CIDEr, khususnya varian CIDEr-D pada \texttt{pycocoevalcap}) mengukur konsensus semantik dengan memberikan bobot \textit{Term Frequency--Inverse Document Frequency} (TF-IDF) pada setiap $n$-gram $\omega_k$ ($n \in \{1, 2, 3, 4\}$) dalam kalimat $s$ terhadap korpus citra $\mathcal{I}$:
+\textit{Consensus-based Image Description Evaluation} (CIDEr) diusulkan oleh \citet[hlm. 4569]{vedantam2015cider} untuk mengukur konsensus semantik dengan memberikan bobot \textit{Term Frequency--Inverse Document Frequency} (TF-IDF) pada setiap $n$-gram $\omega_k$ ($n \in \{1, 2, 3, 4\}$) dalam kalimat $s$ terhadap korpus citra $\mathcal{I}$:
 \begin{equation}
     g_k(s) = \operatorname{tf}_k(s) \cdot \ln\!\left(\frac{|\mathcal{I}|}{\max\!\left(1,\, \operatorname{df}_k\right)}\right)
 \end{equation}
-dengan $\operatorname{tf}_k(s)$ adalah frekuensi kemunculan $n$-gram $\omega_k$ pada kalimat $s$, dan $\operatorname{df}_k$ adalah jumlah citra dalam korpus referensi yang mengandung $\omega_k$.
+dengan $\operatorname{tf}_k(s)$ adalah frekuensi kemunculan $n$-gram $\omega_k$ pada kalimat $s$, dan $\operatorname{df}_k$ adalah jumlah citra dalam korpus referensi yang mengandung $\omega_k$ \citep[hlm. 4569]{vedantam2015cider}.
 
-Untuk mencegah pengulangan kata berlebih (\textit{gaming}), CIDEr-D menerapkan pemotongan (\textit{clipping}) elemen vektor TF-IDF dan penalti panjang Gaussian dengan parameter $\sigma = 6{,}0$ terhadap selisih panjang kata $\delta_j = |c| - |r_j|$:
+Untuk mencegah \textit{gaming} (pengulangan kata berlebih), varian CIDEr-D yang diimplementasikan pada \texttt{pycocoevalcap} menghapus tahap \textit{stemming}, menerapkan \textit{clipping} pada elemen vektor TF-IDF, menambahkan \textit{Gaussian length penalty} dengan parameter $\sigma = 6{,}0$ terhadap selisih panjang kata $\delta_j = |c| - |r_j|$, serta mengalikan hasilnya dengan faktor skala $10$ \citep[hlm. 4573]{vedantam2015cider}:
 \begin{equation}
     \begin{split}
         \text{CIDEr-D}_n(c, \mathcal{R}_c) = \frac{10}{|\mathcal{R}_c|} \sum_{j=1}^{|\mathcal{R}_c|} & \exp\!\left(-\frac{(|c| - |r_j|)^2}{2\sigma^2}\right) \\
         & \times \frac{\min\!\left(\mathbf{g}^n(c), \mathbf{g}^n(r_j)\right) \cdot \mathbf{g}^n(r_j)}{\left\|\mathbf{g}^n(c)\right\|_2 \left\|\mathbf{g}^n(r_j)\right\|_2}
     \end{split}
 \end{equation}
-Skor akhir CIDEr-D diperoleh dari rata-rata skor seluruh orde $n = 1$ hingga $n = 4$:
+Skor akhir CIDEr-D diperoleh dari rata-rata skor seluruh orde $n = 1$ hingga $n = 4$ \citep[hlm. 4569, 4573]{vedantam2015cider}:
 \begin{equation}
     \text{CIDEr-D}(c, \mathcal{R}_c) = \frac{1}{4} \sum_{n=1}^{4} \text{CIDEr-D}_n(c, \mathcal{R}_c)
 \end{equation}
 
 \section{Studi Terdahulu}
-Perkembangan penelitian \textit{image captioning} berbahasa Indonesia menunjukkan pergeseran bertahap dari kombinasi CNN--RNN menuju arsitektur berbasis \textit{Transformer} dan model bahasa pra-latih. Mulyanto et al. (2019) mengombinasikan \textit{encoder} CNN dengan \textit{decoder} LSTM untuk menghasilkan deskripsi citra berbahasa Indonesia, sementara Nugraha et al. (2019) mengeksplorasi penggunaan GRU sebagai \textit{decoder} teks untuk menyederhanakan gerbang rekuren.
+Perkembangan penelitian \textit{image captioning} berbahasa Indonesia menunjukkan pergeseran bertahap dari kombinasi CNN--RNN menuju arsitektur berbasis \textit{attention}, \textit{Transformer}, dan \textit{pre-trained language model}. \citet[hlm. 2--4]{mulyanto2019} memadukan \textit{encoder} CNN (VGG) dengan \textit{decoder} LSTM pada dataset FEEH-ID (8.099 citra, 40.495 \textit{caption} terjemahan), memperoleh skor BLEU-1 sebesar $50{,}0$ dan BLEU-4 sebesar $13{,}1$ serta mencatat perlunya dataset yang lebih besar \citep[hlm. 1, 4]{mulyanto2019}. Pada tahun yang sama, \citet[hlm. 2--5]{nugraha2019} menggunakan Inception-v3 dan GRU tiga lapis pada dataset terjemahan Flickr30k (31.783 citra) dengan skor BLEU-1 sebesar $36{,}7$ dan BLEU-4 sebesar $2{,}0$, sekaligus merekomendasikan peralihan dari unit kata ke unit \textit{subword}. Selanjutnya, \citet[hlm. 92--97]{fudholi2022} membandingkan enam arsitektur CNN dengan tiga \textit{word embedding} (GloVe, Word2Vec, FastText) dan LSTM pada 773 citra MS-COCO dengan \textit{caption} manual, menghasilkan BLEU-4 hingga $0{,}4900$ (FastText--NASNetLarge) dan $0{,}4542$ (Word2Vec--NASNetLarge) menggunakan \textit{Beam Search}, namun menegaskan bahwa skor BLEU tunggal belum cukup merepresentasikan kualitas semantik kalimat.
 
-Pada tahap berikutnya, mekanisme atensi dan arsitektur yang lebih dalam mulai diadopsi untuk meningkatkan ketepatan semantik. Navastara et al. (2023) menggabungkan DenseNet dengan BiLSTM untuk menangkap konteks kalimat dua arah, sedangkan Wijadi et al. (2024) menerapkan arsitektur \textit{encoder--decoder} dengan mekanisme atensi agar model mampu memfokuskan ekstraksi fitur pada objek penting dalam citra. Penelitian terbaru oleh Apandi et al. (2025) memadukan \textit{Vision Transformer} (ViT) dengan model bahasa pra-latih IndoBERT guna memanfaatkan pemahaman semantik Bahasa Indonesia yang lebih kaya.
+Pada tahap berikutnya, mekanisme \textit{attention} dan \textit{Transformer} mulai diadopsi untuk meningkatkan ketepatan semantik. \citet[hlm. 1, 6--9]{pratiwi2023} menggabungkan Inception-V3 dengan \textit{Transformer} (enam lapis \textit{encoder} dan enam lapis \textit{decoder}) pada 8.000 citra Flickr8k (BLEU-1 $= 0{,}306$; BLEU-4 $= 0{,}084$). \citet[hlm. 994]{navastara2023} memadukan DenseNet-201 dengan satu lapis LSTM dan dua lapis BiLSTM berbasis \textit{attention} pada dataset Flickr30k serta citra trotoar Surabaya, mencapai BLEU-1 sebesar $0{,}518$ dan BLEU-4 sebesar $0{,}080$. \citet[hlm. 343--345]{wijadi2024} menerapkan InceptionV3 dan GRU dengan \textit{Bahdanau attention} pada terjemahan Flickr8k (8.091 citra) dengan BLEU-1 $= 38{,}7$ dan BLEU-4 $= 3{,}2$, serta mencatat kerentanan \textit{overfitting} pada dataset kecil dan menyarankan penggunaan MS-COCO serta metrik METEOR \citep[hlm. 345--346]{wijadi2024}. Penelitian terbaru oleh \citet[hlm. 1192--1199]{apandi2025} memadukan \textit{Vision Transformer} (ViT) dengan IndoBERT pada 8.000 citra Flickr8k terjemahan (BLEU $= 0{,}9826$; METEOR $= 0{,}9948$), namun turut mengidentifikasi indikasi awal \textit{overfitting} pada \textit{validation loss} di akhir pelatihan serta merekomendasikan perluasan dan diversifikasi dataset \citep[hlm. 1198, 1200]{apandi2025}.
 
-Di sisi lain, pada ranah arsitektur visi komputer global, Gu \& Dao (2023) memperkenalkan \textit{Selective State Space Model} (Mamba) sebagai alternatif \textit{Transformer} berkompleksitas linear $\mathcal{O}(N)$, yang kemudian diadaptasi ke domain visual oleh Zhu et al. (2024) melalui arsitektur \textit{Vision Mamba} (Vim) dengan pemindaian dua arah. Meskipun Vim terbukti kompetitif dengan ViT sekaligus jauh lebih hemat memori, penerapannya sebagai \textit{encoder} visual pada tugas \textit{image captioning} berbahasa Indonesia serta dampaknya pada dataset berskala lebih besar dari Flickr8k belum banyak dikaji. Ringkasan posisi penelitian ini dibandingkan studi terdahulu disajikan pada Tabel~\ref{tab:studi_terdahulu}.
+Di sisi lain, pada ranah arsitektur visi komputer, \citet[hlm. 1--2, 5]{zhu2024vim} memperkenalkan \textit{Vision Mamba} (Vim) berbasis \textit{Bidirectional SSM} berkompleksitas linear $\mathcal{O}(N)$ yang secara signifikan lebih hemat memori dibandingkan ViT ($\mathcal{O}(N^2)$). Di samping itu, tersedianya korpus MS-COCO Multilingual 30k dari \citet[hlm. 2750--2751]{pasi2026m2m} yang dibangun di atas korpus non-ikonik MS-COCO \citep[hlm. 1--2]{lin2014mscoco} membuka peluang pelatihan \textit{image captioning} Bahasa Indonesia berskala lebih besar dan beragam. Ringkasan posisi penelitian ini dibandingkan studi terdahulu disajikan pada Tabel~\ref{tab:studi_terdahulu}.
 
 \begin{table}[htbp]
     \centering
     \caption{Perbandingan Studi Terdahulu pada \textit{Image Captioning} Berbahasa Indonesia}
     \label{tab:studi_terdahulu}
-    \small
-    \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.5cm} @{}}
+    \footnotesize
+    \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.5cm} @{}}
         \toprule
         \textbf{Peneliti} & \textbf{Encoder Visual} & \textbf{Decoder Teks} & \textbf{Dataset} & \textbf{Kompleksitas Encoder} \\
         \midrule
-        Mulyanto et al. (2019) & CNN & LSTM & Flickr8k-ID & Lokal (Konvolusi) \\
-        Nugraha et al. (2019) & CNN & GRU & Flickr8k-ID & Lokal (Konvolusi) \\
-        Navastara et al. (2023) & DenseNet & BiLSTM & Flickr8k-ID & Lokal (Konvolusi) \\
-        Wijadi et al. (2024) & CNN + Atensi & RNN + Atensi & Flickr8k-ID & Lokal (Konvolusi) \\
-        Apandi et al. (2025) & Vision Transformer (ViT) & IndoBERT & Flickr8k-ID & Kuadratik $\mathcal{O}(N^2)$ \\
+        \citet{mulyanto2019} & CNN (VGG) & LSTM & FEEH-ID (8.099) & Lokal (Konvolusi) \\
+        \citet{nugraha2019} & Inception-v3 & GRU (3 lapis) & Flickr30k-ID (31.783) & Lokal (Konvolusi) \\
+        \citet{fudholi2022} & 6 CNN (NASNetLarge) & LSTM (Word2Vec / FastText) & MS-COCO manual (773) & Lokal (Konvolusi) \\
+        \citet{pratiwi2023} & Inception-V3 & Transformer (6+6 lapis) & Flickr8k (8.000) & Lokal (Konvolusi) \\
+        \citet{navastara2023} & DenseNet-201 & LSTM + BiLSTM (\textit{Attention}) & Flickr30k + Surabaya & Lokal (Konvolusi) \\
+        \citet{wijadi2024} & InceptionV3 & GRU (Bahdanau Attention) & Flickr8k-ID (8.091) & Lokal (Konvolusi) \\
+        \citet{apandi2025} & Vision Transformer (ViT) & IndoBERT & Flickr8k-ID (8.000) & Kuadratik $\mathcal{O}(N^2)$ \\
         \textbf{Usulan Penelitian} & \textbf{Vision Mamba (Vim)} & \textbf{IndoBERT (Cross-Attn)} & \textbf{Flickr8k-ID \& MS-COCO 30k-ID} & \textbf{Linear $\mathcal{O}(N)$} \\
         \bottomrule
     \end{tabular}
@@ -570,12 +572,8 @@ Hasil dari pengujian akan diolah untuk menilai efektivitas algoritma. Analisis i
 % DAFTAR PUSTAKA
 % ==========================================
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
-\begin{thebibliography}{99}
-
-\bibitem{wijadi2024}
-Wijadi, J. J., Ghiffar, B., \& Qomariyah, N. N. (2024). Indonesian Language Image Captioning Using Encoder-Decoder With Attention Approach. \textit{2024 2nd International Conference on Software Engineering and Information Technology (ICoSEIT)}, 342--347. \url{https://doi.org/10.1109/ICoSEIT60086.2024.10497459}
-
-\end{thebibliography}
+\bibliographystyle{apacite}
+\bibliography{bib}
 
 \halamankosong
 

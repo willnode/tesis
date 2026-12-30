@@ -11,7 +11,24 @@
 \usepackage{array}
 \usepackage{setspace}
 \usepackage{enumitem}
+\usepackage[natbibapa]{apacite}
 \usepackage{hyperref}
+
+% Penyesuaian APA Edisi ke-7 (Bahasa Indonesia)
+\AtBeginDocument{%
+    \renewcommand{\BBAA}{\&}%
+    \renewcommand{\BBAB}{dan}%
+    \renewcommand{\BAnd}{dan}%
+    \renewcommand{\BOthers}{et al}%
+    \renewcommand{\BOthersPeriod}{et al.}%
+    \renewcommand{\BIn}{Dalam}%
+    \renewcommand{\BPG}{hlm.}%
+    \renewcommand{\BPGS}{hlm.}%
+    \renewcommand{\BRetrievedFrom}{}%
+    \renewcommand{\doiprefix}{}%
+    \renewcommand{\doi}[1]{\url{https://doi.org/#1}}%
+    \shortcites{lin2014mscoco,vedantam2015cider,mulyanto2019,nugraha2019,wilie2020indonlu,fudholi2022,navastara2023,wijadi2024,zhu2024vim,apandi2025}%
+}
 
 \onehalfspacing
 

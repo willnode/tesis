@@ -12,3 +12,4 @@ mscoco
 mscoco-*
 .DS_Store
 *.pth
+*.pdf
