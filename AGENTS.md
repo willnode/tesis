@@ -96,10 +96,13 @@ cd /Users/willnode/tesis/run/text && tectonic -X build
 
 ## 6. Current Draft Status & Next Steps
 - **Done**:
+  - **Front Matter (Abstrak ID & English Abstract)** completed on single pages (`\singlespacing`), with alphabetical keywords, NRP, Supervisor, multi-metric benchmark, and training/inference compute-cost framing.
+  - **BAB 1 (Pendahuluan)** completed: Latar Belakang (APA 7th page-level citations, explicit BLEU baseline context—not expecting BLEU to increase over saturated/overfitted small-dataset scores, motivating multi-metric + compute-cost benchmarking), 2 aligned Rumusan Masalah & Tujuan Penelitian (1: Vim–IndoBERT integration; 2: simultaneous multi-metric quality + training/inference compute-cost evaluation matching Gambar 3.1 Step 6), Manfaat, expanded Kontribusi Penelitian, and Batasan Masalah (strictly quantitative automatic evaluation, no subjective qualitative check).
   - **BAB 2 (Kajian Pustaka)** fully rewritten with code-matched formulas, equation/subsection labels (`sec:*`, `eq:*`), APA 7th page-level citations, updated Table 2.1, and natural Indonesian + italicized English terminology.
-  - **BAB 3 (Metodologi Penelitian)** fully rewritten replacing leftover stemmer template: TikZ research flowchart (`Gambar 3.1`, 1-to-1 with Sections 3.2–3.7) and `VimIndoBERTCaptioner` tensor-dimension architecture diagram (`Gambar 3.2`), dataset acquisition & 80:10:10 split (`Tabel 3.1`), image/text preprocessing, tensor dimension summary (`Tabel 3.2`), training/inference hyperparameters (`Tabel 3.3`), 2×2 experimental matrix (`Tabel 3.4`), and quality + efficiency metric summary (`Tabel 3.5`) referencing BAB 2 equations/subsections without duplicating formulas.
-  - **BAB 1 (Latar Belakang)** citations upgraded to APA 7th page-level citations.
+  - **BAB 3 (Metodologi Penelitian)** fully rewritten: TikZ research flowchart (`Gambar 3.1`, 1-to-1 with Sections 3.2–3.7), `VimIndoBERTCaptioner` tensor-dimension architecture diagram (`Gambar 3.2`), dataset acquisition & 80:10:10 split (`Tabel 3.1`), image/text preprocessing, tensor dimension summary (`Tabel 3.2`), training/inference hyperparameters (`Tabel 3.3`), 2×2 experimental matrix (`Tabel 3.4`), quality + compute-cost metric summary (`Tabel 3.5`) referencing BAB 2 equations/subsections, and 6-month **Jadwal Kegiatan Penelitian** (Januari–Juni, `Tabel 3.6`).
   - **Daftar Pustaka** wired to `bib.bib` with APA 7th formatting and compiles cleanly via Tectonic (with `tikz`).
-- **Still Pending**:
-  1. **BAB 1 Cleanup** — Fix `"VisionNet"` → Vision Transformer (ViT) in Rumusan Masalah & Tujuan, expand Kontribusi Penelitian, and replace leftover Porter Stemmer items in **Batasan Masalah**.
-  2. **Front Matter** — Complete English Abstract, keywords, Student Identity Number, and Supervisor fields.
+- **Still Pending (User Review / Future Experiments)**:
+  1. Fill in Seminar dates/examiner names on **Lembar Pengesahan** when ready.
+  2. Accuracy check of BAB 1–3 content & citations by user.
+  3. Optionally add foundational PDFs (Papineni 2002 BLEU, Dosovitskiy 2021 ViT, Gu & Dao 2023 Mamba, Loshchilov & Hutter 2019 AdamW) to `Tesis Referensi/` + `bib.bib`.
+  4. Resolve code caveats in `vision_mamba/model.py`, `train.py`, and `teval.py` before running full E1–E4 experiments.

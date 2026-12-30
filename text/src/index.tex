@@ -61,30 +61,32 @@
 % ABSTRAK (BAHASA INDONESIA)
 % ==========================================
 \addcontentsline{toc}{chapter}{ABSTRAK}
+{\singlespacing
 \begin{center}
     \textbf{\large Image Captioning Indonesia berbasis Arsitektur Vision Mamba}
 \end{center}
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 
 \noindent
-\begin{tabular}{@{}p{3.5cm} p{0.5cm} p{10cm}@{}}
+\begin{tabular}{@{}p{3.2cm} p{0.4cm} p{9.6cm}@{}}
     Nama & : & Muhammad Wildan Mubarok Asy Syauqy \\
     NRP & : & 6025231076 \\
     Pembimbing & : & Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D. \\
 \end{tabular}
 
-\vspace{1cm}
+\vspace{0.7cm}
 
 \begin{center}
     \textbf{ABSTRAK}
 \end{center}
 
 \noindent
-Image Captioning dalam task Bahasa Indonesia saat ini masih mengandalkan arsitektur Convolutional Neural Network (CNN) atau Vision Transformer (ViT). Meskipun ViT terbukti meningkatkan akurasi semantik secara signifikan, mekanisme self-attention memiliki kompleksitas komputasi kuadratik $O(N^2)$, yang mengakibatkan tingginya konsumsi memori untuk pemrosesan citra. Selain itu, perkembangan model terhambat oleh dugaan overfitting dari penggunaan dataset berskala kecil seperti Flickr8k. Untuk mengatasi masalah tersebut, penelitian ini mengusulkan arsitektur mengintegrasikan Vision Mamba (Vim) berbasis Bidirectional State Space Model (SSM) sebagai ekstraktor fitur visual, dan IndoBERT sebagai model NLP. Vision Mamba menawarkan efisiensi komputasi linear $O(N)$. Selain itu, penelitian ini memanfaatkan dataset terjemahan mesin MS-COCO untuk memperkaya kosakata dan variasi semantik model. Kinerja model dievaluasi menggunakan metrik BLEU-4, METEOR, ROUGE-L, dan CIDEr. Eksperimen dilakukan dengan membandingkan model yang dilatih pada dataset terjemahan Flickr8k dan MS COCO 30k. Penelitian ini diharapkan dapat memberikan kontribusi berupa model image captioning berbahasa Indonesia yang tidak hanya akurat secara semantik, tetapi juga efisien secara komputasi.
+Penelitian \textit{image captioning} berbahasa Indonesia saat ini masih didominasi oleh arsitektur \textit{Convolutional Neural Network} (CNN) maupun \textit{Vision Transformer} (ViT). Meskipun ViT mampu menangkap konteks global secara efektif, mekanisme \textit{self-attention} memiliki kompleksitas komputasi kuadratik $\mathcal{O}(N^2)$ yang meningkatkan biaya komputasi dan konsumsi memori GPU. Di samping itu, mayoritas studi sebelumnya melatih model pada dataset berskala kecil seperti Flickr8k sehingga rentan mengalami \textit{overfitting}, serta hanya mengandalkan metrik evaluasi tunggal berupa BLEU yang belum sepenuhnya merepresentasikan kualitas semantik kalimat. Penelitian ini mengusulkan arsitektur \textit{image captioning} berbahasa Indonesia yang mengintegrasikan \textit{Vision Mamba} (Vim) berbasis \textit{Bidirectional State Space Model} (SSM) berkompleksitas linear $\mathcal{O}(N)$ sebagai \textit{encoder} visual, \textit{linear projection bridge}, dan IndoBERT sebagai \textit{causal decoder} dengan mekanisme \textit{cross-attention}. Untuk mengevaluasi dampak penskalaan data dan efisiensi arsitektur secara terukur, eksperimen dirancang dalam skenario faktorial $2 \times 2$ yang membandingkan Vim--IndoBERT terhadap \textit{baseline} ViT--IndoBERT pada dataset Flickr8k-ID ($8.000$ citra) dan MS-COCO Multilingual 30k-ID ($30.000$ citra). Evaluasi diperluas dengan \textit{benchmark} kuantitatif multi-metrik meliputi BLEU-1 hingga BLEU-4, METEOR, ROUGE-L, dan CIDEr-D, serta pengukuran biaya komputasi (\textit{compute cost}) mencakup jumlah parameter, puncak konsumsi memori GPU, waktu pelatihan per \textit{epoch}, dan latensi inferensi. Penelitian ini diharapkan menyajikan \textit{benchmark} evaluasi \textit{image captioning} Bahasa Indonesia yang lebih representatif terhadap kebutuhan aktual sekaligus memetakan \textit{trade-off} antara kualitas semantik dan efisiensi biaya komputasi pada tahap pelatihan maupun inferensi.
 
 \vspace{0.5cm}
-\noindent \textbf{Kata Kunci:} Image Captioning
+\noindent \textbf{Kata Kunci:} Biaya Komputasi, \textit{Image Captioning}, IndoBERT, MS-COCO, \textit{Vision Mamba}
+}
 
 \halamankosong
 
@@ -92,31 +94,32 @@ Image Captioning dalam task Bahasa Indonesia saat ini masih mengandalkan arsitek
 % ABSTRACT (ENGLISH)
 % ==========================================
 \addcontentsline{toc}{chapter}{ABSTRACT}
+{\singlespacing
 \begin{center}
-    \textbf{\large JUDUL ABSTRAK BAHASA INGGRIS}
+    \textbf{\large Indonesian Image Captioning Based on Vision Mamba Architecture}
 \end{center}
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 
 \noindent
-\begin{tabular}{@{}p{5cm} p{0.5cm} p{8.5cm}@{}}
+\begin{tabular}{@{}p{5.2cm} p{0.4cm} p{7.6cm}@{}}
     Name & : & Muhammad Wildan Mubarok Asy Syauqy \\
-    Student Identity Number & : & \\
-    Supervisor & : & \\
+    Student Identity Number & : & 6025231076 \\
+    Supervisor & : & Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D. \\
 \end{tabular}
 
-\vspace{1cm}
+\vspace{0.7cm}
 
 \begin{center}
     \textbf{ABSTRACT}
 \end{center}
 
 \noindent
-Lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum.
-Maksimum 350 kata.
+Existing Indonesian image captioning systems predominantly rely on Convolutional Neural Networks (CNNs) or Vision Transformers (ViTs) as visual encoders. Although ViT captures global visual context effectively, its self-attention mechanism incurs quadratic computational complexity $\mathcal{O}(N^2)$, leading to substantial compute cost and GPU memory overhead. Furthermore, most prior Indonesian studies train on small-scale datasets such as Flickr8k—making models prone to overfitting—and restrict automatic evaluation to BLEU alone, which insufficiently reflects semantic fluency and visual consensus. To address these limitations, this study proposes an end-to-end Indonesian image captioning architecture that pairs Vision Mamba (Vim), a Bidirectional State Space Model (SSM) with linear complexity $\mathcal{O}(N)$, with IndoBERT configured as a causal cross-attention decoder connected via a linear projection bridge. A $2 \times 2$ comparative experimental design is conducted to evaluate Vim--IndoBERT against a ViT--IndoBERT baseline across Flickr8k-ID ($8,000$ images) and MS-COCO Multilingual 30k-ID ($30,000$ images). Beyond expanding the evaluation benchmark to a quantitative multi-metric suite comprising BLEU-1 through BLEU-4, METEOR, ROUGE-L, and CIDEr-D, this research systematically profiles computational cost during both training and inference—measuring parameter count, peak GPU memory usage, training time per epoch, and per-image inference latency. Rather than targeting an inflated single-metric BLEU score, the findings are expected to establish a more representative multi-dimensional benchmark for Indonesian image captioning while quantifying the practical accuracy-versus-compute tradeoff of linear-complexity visual encoders.
 
 \vspace{0.5cm}
-\noindent \textbf{Keywords:} ditulis urut abjad
+\noindent \textbf{Keywords:} Compute Cost, Image Captioning, IndoBERT, MS-COCO, Vision Mamba
+}
 
 \halamankosong
 
@@ -149,45 +152,54 @@ Maksimum 350 kata.
 \chapter{PENDAHULUAN}
 
 \section{Latar Belakang}
-Image Captioning adalah proses mengubah suatu gambar menjadi deskripsi dalam bahasa alami yang dapat dibaca, yang mencakup konten yang terlihat di dalam gambar tersebut. Sistem pemberi keterangan gambar harus mampu menarik hubungan antara objek-objek yang ada di dalam gambar serta menghasilkan ungkapan dalam bahasa alami mengenai gambar tersebut \citep[hlm. 342]{wijadi2024}.
+\textit{Image captioning} merupakan proses mengubah suatu citra menjadi deskripsi tekstual (\textit{caption}) dalam bahasa alami yang dapat dibaca dan merepresentasikan konten visual di dalamnya. Sistem \textit{image captioning} dituntut mampu menangkap hubungan antar-objek pada citra serta merangkainya menjadi kalimat bahasa alami yang tepat secara semantik dan gramatikal \citep[hlm. 342]{wijadi2024}.
 
-Dalam konteks bahasa Indonesia, penelitian mengenai \textit{image captioning} telah mengalami beberapa transisi arsitektur. \citet[hlm. 2--4]{mulyanto2019} menggunakan model kombinasi Convolutional Neural Network (CNN) sebagai \textit{encoder} visual dengan Recurrent Neural Network (RNN) LSTM pada dataset FEEH-ID, sedangkan \citet[hlm. 2--4]{nugraha2019} menggunakan Inception-v3 dan GRU tiga lapis sebagai \textit{decoder} teks pada dataset terjemahan Flickr30k.
+Dalam konteks Bahasa Indonesia, penelitian \textit{image captioning} telah mengalami beberapa transisi arsitektur. \citet[hlm. 2--4]{mulyanto2019} menggabungkan \textit{Convolutional Neural Network} (CNN) sebagai \textit{encoder} visual dengan \textit{Recurrent Neural Network} (RNN) LSTM pada dataset FEEH-ID, sedangkan \citet[hlm. 2--4]{nugraha2019} menggunakan Inception-v3 dan GRU tiga lapis sebagai \textit{decoder} teks pada dataset terjemahan Flickr30k.
 
-Selanjutnya, arsitektur berbasis \textit{attention} dan \textit{Transformer} mulai diadaptasi untuk mengatasi masalah ketergantungan jarak jauh (\textit{long-range dependencies}) pada teks dan citra. \citet[hlm. 994]{navastara2023} menggabungkan DenseNet-201 dengan BiLSTM berbasis \textit{attention}, \citet[hlm. 343--344]{wijadi2024} menerapkan InceptionV3 dan GRU dengan \textit{Bahdanau attention}, sedangkan \citet[hlm. 1194--1196]{apandi2025} menggunakan Vision Transformer (ViT) dipadukan dengan \textit{pre-trained language model} IndoBERT \citep[hlm. 846]{wilie2020indonlu}. Namun, ViT memiliki kelemahan mendasar berupa kompleksitas komputasi kuadratik $\mathcal{O}(N^2)$ akibat mekanisme \textit{self-attention}, sehingga membutuhkan memori besar seiring bertambahnya jumlah \textit{patch} citra \citep[hlm. 1--2, 5]{zhu2024vim}.
+Selanjutnya, arsitektur berbasis \textit{attention} dan \textit{Transformer} mulai diadaptasi untuk mengatasi masalah ketergantungan jarak jauh (\textit{long-range dependencies}) pada teks dan citra. \citet[hlm. 994]{navastara2023} menggabungkan DenseNet-201 dengan BiLSTM berbasis \textit{attention}, \citet[hlm. 343--344]{wijadi2024} menerapkan InceptionV3 dan GRU dengan \textit{Bahdanau attention}, sedangkan \citet[hlm. 1194--1196]{apandi2025} menggunakan \textit{Vision Transformer} (ViT) dipadukan dengan \textit{pre-trained language model} IndoBERT \citep[hlm. 846]{wilie2020indonlu}. Meskipun ViT efektif memodelkan konteks global, mekanisme \textit{self-attention} memiliki kompleksitas komputasi kuadratik $\mathcal{O}(N^2)$ terhadap jumlah \textit{patch} citra, sehingga berdampak pada tingginya biaya komputasi (\textit{compute cost}) dan konsumsi memori GPU baik saat pelatihan maupun inferensi \citep[hlm. 1--2, 5]{zhu2024vim}.
 
-Selain kendala arsitektur, penelitian \textit{image captioning} berbahasa Indonesia sering dihadapkan pada keterbatasan skala dan keragaman dataset. Mayoritas penelitian masih mengandalkan dataset terjemahan Flickr8k yang hanya memuat sekitar 8.000 citra (\citealp[hlm. 1192]{apandi2025}; \citealp[hlm. 343]{wijadi2024}). Keterbatasan variasi citra dan rentang kosakata pada dataset kecil ini memicu masalah \textit{overfitting}, sehingga penelitian terdahulu secara eksplisit merekomendasikan perluasan dataset menuju korpus yang lebih besar dan beragam seperti MS-COCO (\citealp[hlm. 1198, 1200]{apandi2025}; \citealp[hlm. 345--346]{wijadi2024}).
+Selain kendala efisiensi arsitektur, penelitian \textit{image captioning} berbahasa Indonesia masih menghadapi dua celah penting pada aspek dataset dan \textit{benchmark} evaluasi. Pertama, mayoritas studi masih mengandalkan dataset terjemahan berskala kecil seperti Flickr8k yang hanya memuat sekitar $8.000$ citra (\citealp[hlm. 1192]{apandi2025}; \citealp[hlm. 343]{wijadi2024}), sehingga rentan memicu \textit{overfitting} dan mendorong rekomendasi perluasan menuju korpus yang lebih beragam seperti MS-COCO (\citealp[hlm. 1198, 1200]{apandi2025}; \citealp[hlm. 345--346]{wijadi2024}). Kedua, sebagian besar penelitian terdahulu bertumpu pada evaluasi BLEU dengan rentang skor yang sangat bervariasi bergantung pada skala dan karakteristik dataset—mulai dari BLEU-4 sebesar $2{,}0$ hingga $13{,}1$ pada model berbasis CNN--RNN (\citealp[hlm. 4]{mulyanto2019}; \citealp[hlm. 5]{nugraha2019}; \citealp[hlm. 345]{wijadi2024}), hingga skor BLEU yang sangat tinggi mencapai $0{,}9826$ pada arsitektur ViT--IndoBERT di dataset Flickr8k-ID yang turut disertai indikasi awal \textit{overfitting} pada \textit{validation loss} \citep[hlm. 1198--1199]{apandi2025}. Dengan kondisi skor BLEU yang sudah tinggi pada dataset berskala kecil serta meningkatnya keragaman semantik saat berpindah ke korpus lebih besar, peningkatan skor BLEU semata tidak lagi diharapkan menjadi tolok ukur utama. Terlebih lagi, BLEU hanya mengukur presisi kecocokan $n$-gram permukaan sehingga tidak cukup merepresentasikan \textit{recall}, kelancaran struktur, maupun konsensus semantik (\citealp[hlm. 65, 69]{banerjee2005meteor}; \citealp[hlm. 95, 97]{fudholi2022}), sementara biaya komputasi model juga jarang dilaporkan secara eksplisit.
 
-Untuk menjawab tantangan arsitektur dan dataset tersebut, penelitian ini mengusulkan penggunaan metode \textit{State Space Model} (SSM) modern, yaitu Vision Mamba (Vim) \citep[hlm. 1--2]{zhu2024vim}. Berbeda dengan \textit{Transformer}, Vision Mamba memiliki komputasi linear $\mathcal{O}(N)$ yang sangat efisien namun tetap mempertahankan pemahaman konteks spasial secara global \citep[hlm. 4--5]{zhu2024vim}. Dalam penelitian ini, fitur visual yang diekstraksi oleh Vision Mamba dihubungkan dengan model IndoBERT menggunakan \textit{linear projection bridge} dan mekanisme \textit{cross-attention} untuk \textit{image captioning} berbahasa Indonesia. Guna mengatasi masalah \textit{overfitting}, model dilatih menggunakan dataset terjemahan MS-COCO Multilingual 30k (30.000 citra) \citep[hlm. 2750--2751]{pasi2026m2m} yang berasal dari korpus MS-COCO \citep[hlm. 1--2]{lin2014mscoco} dengan variasi relasi visual dan semantik yang lebih kompleks. Evaluasi dilakukan menggunakan metrik standar \textit{image captioning}, yaitu BLEU-4 \citep[hlm. 344]{wijadi2024}, METEOR \citep[hlm. 68--69]{banerjee2005meteor}, ROUGE-L \citep[hlm. 75]{lin2004rouge}, dan CIDEr \citep[hlm. 4569, 4573]{vedantam2015cider}.
+Oleh karena itu, diperlukan perluasan \textit{benchmark} evaluasi yang lebih dekat dengan kebutuhan penilaian sistem modern, yakni menggabungkan beragam dimensi kualitas tekstual sekaligus efisiensi biaya komputasi (\textit{compute cost}). Untuk menjawab tantangan arsitektur, skala data, dan keterbatasan \textit{benchmark} tersebut, penelitian ini mengusulkan integrasi \textit{Vision Mamba} (Vim) berbasis \textit{Bidirectional State Space Model} (SSM) berkompleksitas linear $\mathcal{O}(N)$ \citep[hlm. 1--2, 4--5]{zhu2024vim} dengan IndoBERT melalui \textit{linear projection bridge} \citep[hlm. 2750, 2752]{pasi2026m2m} dan mekanisme \textit{cross-attention}. Model dilatih dan dibandingkan terhadap \textit{baseline} ViT--IndoBERT pada dataset Flickr8k-ID ($8.000$ citra) serta MS-COCO Multilingual 30k-ID ($30.000$ citra) \citep[hlm. 2750--2751]{pasi2026m2m} yang bersumber dari korpus MS-COCO \citep[hlm. 1--2]{lin2014mscoco}. Evaluasi dilakukan secara kuantitatif menggunakan rangkaian multi-metrik—yaitu BLEU-1 hingga BLEU-4 \citep[hlm. 344]{wijadi2024}, METEOR \citep[hlm. 68--69]{banerjee2005meteor}, ROUGE-L \citep[hlm. 75]{lin2004rouge}, dan CIDEr-D \citep[hlm. 4569, 4573]{vedantam2015cider}—sekaligus mengukur biaya komputasi (\textit{compute cost}) pada tahap pelatihan maupun inferensi.
 
 \section{Rumusan Masalah}
 Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah:
 \begin{enumerate}
-    \item Bagaimana cara mengintegrasikan Vision Mamba dengan IndoBERT untuk image captioning?
-    \item Bagaimana kinerja Vision Mamba dengan IndoBERT terhadap VisionNet atau dataset Flickr8k?
+    \item Bagaimana merancang dan mengintegrasikan arsitektur \textit{Vision Mamba} (Vim) dengan IndoBERT melalui \textit{linear projection bridge} dan mekanisme \textit{cross-attention} untuk tugas \textit{image captioning} berbahasa Indonesia?
+    \item Bagaimana kinerja komparatif model Vim--IndoBERT ($\mathcal{O}(N)$) terhadap \textit{baseline} ViT--IndoBERT ($\mathcal{O}(N^2)$) pada dataset Flickr8k-ID dan MS-COCO 30k-ID ditinjau secara simultan dari \textit{benchmark} kualitas \textit{caption} multi-metrik (BLEU-1 hingga BLEU-4, METEOR, ROUGE-L, dan CIDEr-D) serta biaya komputasi (\textit{compute cost}) pada tahap pelatihan maupun inferensi?
 \end{enumerate}
 
 \section{Tujuan Penelitian}
-Tujuan dari penelitian ini adalah:
+Tujuan yang ingin dicapai dalam penelitian ini adalah:
 \begin{enumerate}
-    \item Mengimplementasikan arsitektur Vision Mamba dan IndoBERT untuk mengatasi masalah inefisiensi komputasi pada model berbasis attention.
-    \item Menganalisis secara komparatif dampak penggunaan dataset terjemahan MS COCO terhadap Flickr8k dan Vision Mamba terhadap VisionNet.
+    \item Mengimplementasikan arsitektur \textit{end-to-end} \textit{Vision Mamba} (Vim) dan IndoBERT berbasis \textit{cross-attention} untuk menghasilkan \textit{caption} berbahasa Indonesia.
+    \item Menganalisis secara komparatif kualitas \textit{caption} pada \textit{benchmark} multi-metrik (BLEU-1 hingga BLEU-4, METEOR, ROUGE-L, dan CIDEr-D) serta biaya komputasi (\textit{compute cost}) pelatihan dan inferensi antara model Vim--IndoBERT dan \textit{baseline} ViT--IndoBERT pada dataset Flickr8k-ID serta MS-COCO 30k-ID.
 \end{enumerate}
 
 \section{Manfaat Penelitian}
-Penelitian ini diharapkan dapat memberikan kontribusi berikut:
+Penelitian ini diharapkan dapat memberikan manfaat sebagai berikut:
 \begin{enumerate}
-    \item Memberikan literatur akademis baru yang mengkonfirmasi efektivitas State Space Models (SSM) khususnya Vision Mamba pada bidang NLP dan Visi Komputer berbahasa Indonesia.
-    \item Menyediakan baseline arsitektur image captioning yang hemat sumber daya komputasi dan lebih efisien memori dibandingkan Transformer tradisional.
+    \item Memberikan bukti empiris baru mengenai efektivitas dan efisiensi arsitektur \textit{State Space Model} (SSM), khususnya \textit{Vision Mamba}, pada tugas multimodal visi--bahasa berbahasa Indonesia.
+    \item Menyediakan acuan evaluasi yang lebih komprehensif bagi peneliti \textit{image captioning} Bahasa Indonesia melalui pelaporan \textit{benchmark} multi-metrik (tidak hanya BLEU) serta profil biaya komputasi pelatihan dan inferensi.
+    \item Menjadi landasan pengembangan sistem \textit{image captioning} Bahasa Indonesia yang lebih hemat sumber daya komputasi untuk penerapan praktis pada perangkat dengan keterbatasan memori.
 \end{enumerate}
 
 \section{Kontribusi Penelitian}
-Diharapkan penelitian ini dapat memajukan proses NLP bahasa Indonesia.
+Kontribusi utama yang diharapkan dari penelitian ini meliputi:
+\begin{enumerate}
+    \item \textbf{Integrasi Arsitektur Vim--IndoBERT:} Mengusulkan perancangan \textit{image captioning} Bahasa Indonesia yang memadukan \textit{encoder} visual berkompleksitas linear \textit{Vision Mamba} (Vim) dengan \textit{causal decoder} IndoBERT melalui \textit{linear projection bridge} dan \textit{cross-attention}.
+    \item \textbf{Perluasan \textit{Benchmark} Evaluasi dan Skala Dataset:} Memperluas standar evaluasi \textit{image captioning} Bahasa Indonesia dari sekadar BLEU menuju rangkaian multi-metrik (BLEU-1 hingga BLEU-4, METEOR, ROUGE-L, dan CIDEr-D) sekaligus mengevaluasi dampak penskalaan korpus dari Flickr8k-ID ($8.000$ citra) ke MS-COCO 30k-ID ($30.000$ citra) terhadap mitigasi \textit{overfitting}.
+    \item \textbf{Profil Empiris Biaya Komputasi Pelatihan dan Inferensi:} Menyajikan perbandingan terukur mengenai \textit{trade-off} antara akurasi semantik dan \textit{compute cost} (jumlah parameter, konsumsi puncak VRAM, waktu pelatihan per \textit{epoch}, serta latensi inferensi per citra) antara arsitektur Vim ($\mathcal{O}(N)$) dan ViT ($\mathcal{O}(N^2)$).
+\end{enumerate}
 
 \section{Batasan Masalah}
-Penelitian ini dibatasi pada:
+Agar penelitian tetap terarah dan terukur, ruang lingkup penelitian dibatasi pada hal-hal berikut:
 \begin{enumerate}
-    \item Analisis dan modifikasi pada algoritma Porter Stemmer.
-    \item Penggunaan data teks bahasa Indonesia dari sumber tertentu yang representatif untuk evaluasi algoritma.
+    \item Citra masukan diproses pada resolusi spasial seragam $224 \times 224$ piksel dalam ruang warna RGB ($3$ kanal) dengan ukuran \textit{patch} $16 \times 16$ piksel ($N = 196$ token visual).
+    \item Dataset yang digunakan terbatas pada dua korpus berbahasa Indonesia hasil terjemahan mesin, yaitu Flickr8k-ID ($8.000$ citra) dan MS-COCO Multilingual 30k-ID ($30.000$ citra), dengan partisi $80\%$ \textit{training}, $10\%$ \textit{validation}, dan $10\%$ \textit{testing}.
+    \item \textit{Decoder} bahasa dibatasi pada model \textit{pre-trained} \nolinkurl{indobenchmark/indobert-base-p1} tanpa tahap \textit{stemming} maupun \textit{lemmatization}, dengan panjang \textit{caption} maksimum $50$ token dan strategi inferensi \textit{Beam Search} berlebar $K = 5$.
+    \item Evaluasi kualitas \textit{caption} dibatasi secara objektif dan kuantitatif pada empat kelompok metrik otomatis standar MS-COCO (BLEU-1 hingga BLEU-4, METEOR, ROUGE-L, dan CIDEr-D), tanpa melibatkan penilaian kualitatif subjektif.
+    \item Pengukuran biaya komputasi (\textit{compute cost}) pada tahap pelatihan dan inferensi dilakukan secara relatif dan terkontrol pada lingkungan perangkat keras serta konfigurasi \textit{batch} yang identik antara model usulan (Vim--IndoBERT) dan \textit{baseline} (ViT--IndoBERT).
 \end{enumerate}
 
 \halamankosong
@@ -516,7 +528,7 @@ Pelaksanaan penelitian dirancang secara sistematis dalam enam tahapan utama yang
 
         \node (s6) [stage, below=of s5] {%
             \textbf{6. Skenario Eksperimen dan Evaluasi (Subbab~\ref{sec:skenario_evaluasi})}\\
-            {\footnotesize Matriks $2\times 2$; kualitas (BLEU-1..4, METEOR, ROUGE-L, CIDEr-D), efisiensi komputasi, \& analisis kualitatif}
+            {\footnotesize Matriks $2\times 2$; \textit{benchmark} multi-metrik (BLEU-1..4, METEOR, ROUGE-L, CIDEr-D) \& \textit{compute cost} pelatihan/inferensi}
         };
 
         \node (stop) [startstop, below=of s6] {Selesai};
@@ -687,7 +699,7 @@ Pada tahap inferensi, model dialihkan ke mode evaluasi (\texttt{eval}) tanpa per
 Pembangkitan teks dilakukan secara autoregresif berdasarkan faktorisasi pada Persamaan~\eqref{eq:faktorisasi_autoregresif} dengan menginisialisasi masukan \textit{decoder} menggunakan token awal tunggal \texttt{input\_ids} $= [\texttt{[CLS]}]$ berukuran $(1, 1)$. Pencarian urutan kata terbaik menggunakan algoritma \textit{Beam Search} merujuk Subbab~\ref{sec:beam_search} dan Persamaan~\eqref{eq:beam_search} dengan \textit{beam width} $K = 5$, batas panjang maksimum $T_{\max} = 50$ token, \texttt{early\_stopping=True}, token akhir \texttt{[SEP]}, dan token \textit{padding} \texttt{[PAD]}. Urutan indeks token kandidat terbaik $\hat{Y}$ selanjutnya didekode kembali menjadi kalimat Bahasa Indonesia dengan menghilangkan seluruh token khusus (\nolinkurl{skip_special_tokens=True}).
 
 \section{Skenario Eksperimen dan Evaluasi}\label{sec:skenario_evaluasi}
-Evaluasi dirancang secara komprehensif mencakup skenario komparatif antar-arsitektur dan antar-dataset, pengukuran kuantitatif kualitas \textit{caption}, pengukuran efisiensi komputasi, serta analisis kualitatif.
+Evaluasi dirancang secara komprehensif dan objektif mencakup skenario komparatif antar-arsitektur dan antar-dataset, pengukuran kuantitatif kualitas \textit{caption} berbasis \textit{benchmark} multi-metrik, serta pengukuran biaya komputasi (\textit{compute cost}) pada tahap pelatihan dan inferensi.
 
 \subsection{Skenario Eksperimen Komparatif}
 Untuk menjawab rumusan masalah mengenai efektivitas arsitektur Vision Mamba dan dampak skala dataset secara terukur, eksperimen disusun dalam desain faktorial $2 \times 2$ sebagaimana ditampilkan pada Tabel~\ref{tab:skenario_eksperimen}. Skenario E1 berfungsi sebagai \textit{baseline} yang merepresentasikan pendekatan ViT--IndoBERT pada Flickr8k-ID \citep[hlm. 1192--1196]{apandi2025}; perbandingan E2 terhadap E1 dan E4 terhadap E3 mengisolasi dampak arsitektur \textit{encoder} (Vim vs.\ ViT); sedangkan perbandingan E3 terhadap E1 dan E4 terhadap E2 mengisolasi dampak penskalaan dataset (MS-COCO 30k-ID vs.\ Flickr8k-ID) terhadap generalisasi dan mitigasi \textit{overfitting}.
@@ -734,8 +746,29 @@ Evaluasi kuantitatif dijalankan pada seluruh citra dalam \textit{testing set} ($
     \end{tabular}
 \end{table}
 
-\subsection{Analisis Kualitatif}
-Selain pengujian kuantitatif, dilakukan inspeksi manual terhadap sampel hasil prediksi pada \textit{testing set} dari keempat skenario (E1--E4). Analisis kualitatif ini bertujuan mengidentifikasi aspek yang tidak sepenuhnya tertangkap oleh metrik otomatis berbasis $n$-gram (\citealp[hlm. 95, 97]{fudholi2022}; \citealp[hlm. 345--346]{wijadi2024}), meliputi: (1) ketepatan pengenalan objek utama dan relasi spasial antar-objek; (2) kewajaran struktur tata bahasa Indonesia; (3) kemunculan kesalahan halusinasi objek (\textit{object hallucination}) maupun pengulangan frasa; serta (4) pengaruh artefak atau \textit{noise} terjemahan mesin dari korpus latih terhadap kualitas \textit{caption} akhir.
+\section{Jadwal Kegiatan Penelitian}\label{sec:jadwal_penelitian}
+Pelaksanaan seluruh rangkaian kegiatan penelitian direncanakan berlangsung selama enam bulan, mulai dari bulan Januari hingga Juni. Rincian linimasa setiap tahapan kegiatan disajikan pada Tabel~\ref{tab:jadwal_penelitian}.
+
+\newcommand{\ganttbar}{\tikz\fill[gray!65] (0,0) rectangle (0.78cm,0.22cm);}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Jadwal Kegiatan Penelitian (Januari--Juni)}
+    \label{tab:jadwal_penelitian}
+    \footnotesize
+    \begin{tabular}{@{} c >{\raggedright\arraybackslash}p{6.2cm} c c c c c c @{}}
+        \toprule
+        \textbf{No} & \textbf{Kegiatan Penelitian} & \textbf{Jan} & \textbf{Feb} & \textbf{Mar} & \textbf{Apr} & \textbf{Mei} & \textbf{Jun} \\
+        \midrule
+        1 & Studi literatur dan penyusunan proposal tesis & \ganttbar & \ganttbar & & & & \\
+        2 & Akuisisi, translasi, dan praproses dataset (Flickr8k-ID \& MS-COCO 30k-ID) & & \ganttbar & \ganttbar & & & \\
+        3 & Implementasi arsitektur Vim--IndoBERT dan \textit{baseline} ViT--IndoBERT & & & \ganttbar & & & \\
+        4 & Pelatihan model dan \textit{hyperparameter tuning} (Skenario E1--E4) & & & \ganttbar & \ganttbar & & \\
+        5 & Evaluasi \textit{benchmark} multi-metrik dan pengukuran \textit{compute cost} (pelatihan \& inferensi) & & & & \ganttbar & \ganttbar & \\
+        6 & Analisis hasil eksperimen, penyusunan naskah tesis, dan sidang & & & & & \ganttbar & \ganttbar \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \halamankosong
 
